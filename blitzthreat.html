@@ -23,9 +23,16 @@
   a.btn.alt { background:transparent; border:1px solid var(--g1); color:var(--g3); }
   a:focus-visible { outline:2px solid var(--g2); outline-offset:3px; }
   footer { background:#111; color:#aaa; font-size:.9rem; text-align:center; padding:10px 0; border-top:1px solid #222; }
+  /* Independent, viewport-left navigation; never shares the title row. */
+  .back-nav { width:100%; padding:0 .5rem; }
+  .back-nav a { display:inline-flex; align-items:center; min-height:44px; padding:0 .25rem; color:var(--g3); font-size:.85rem; text-decoration:none; }
+  .back-nav a:hover { color:var(--g2); text-decoration:underline; }
 </style>
 </head>
 <body>
+<nav class="back-nav" aria-label="Page navigation">
+  <a href="solutions.html" aria-label="Back to Solutions">&#8592; Back</a>
+</nav>
 <main>
   <h1>BlitzThreat EEM</h1>
   <p class="tag">Environmental Event Management · BASE3 Preview</p>
@@ -59,7 +66,6 @@
     <a class="btn" href="https://blitzwaresolutions.github.io/BlitzThreat/bteem.html">Launch BlitzThreat EEM</a>
     <a class="btn alt" href="https://blitzwaresolutions.github.io/BlitzThreat/threat-map.html">CVE &amp; AI Threat Map</a>
     <a class="btn alt" href="https://blitzwaresolutions.github.io/BlitzThreat/dashboard.html">CVE Dashboard</a>
-    <a class="btn alt" href="solutions.html">Back to Solutions</a>
   </div>
 </main>
 <footer>
