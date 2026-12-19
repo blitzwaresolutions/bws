@@ -14,7 +14,7 @@
    qty.addEventListener("change",()=>{const ok=cart.change(line.id,line.size,Number(qty.value));render();status.textContent=ok?"Quantity updated.":"Unable to save changes.";document.getElementById(qty.id)?.focus();});
    remove.type="button";remove.setAttribute("aria-label","Remove "+catalog[line.id].name+" "+line.size);
    remove.addEventListener("click",()=>{const ok=cart.change(line.id,line.size,0);render();status.textContent=ok?"Item removed.":"Unable to save changes.";status.tabIndex=-1;status.focus();});
-   controls.append(label,qty,remove);body.append(controls);if(!catalog[line.id].concept)row.append(img);row.append(body);root.append(row);
+   controls.append(label,qty,remove);body.append(controls);row.append(catalog[line.id].concept?el("div",null,"Design pending"):img,body);root.append(row);
   });cart.updateBadges();
  }
  clear.addEventListener("click",()=>{if(!window.confirm("Clear all test cart items?"))return;const ok=cart.clear();render();status.textContent=ok?"Cart cleared.":"Unable to clear cart.";});
