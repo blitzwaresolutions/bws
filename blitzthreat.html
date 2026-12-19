@@ -27,12 +27,117 @@
   .back-nav { width:100%; padding:0 .5rem; }
   .back-nav a { display:inline-flex; align-items:center; min-height:44px; padding:0 .25rem; color:var(--g3); font-size:.85rem; text-decoration:none; }
   .back-nav a:hover { color:var(--g2); text-decoration:underline; }
+/* ===== Hamburger Menu ===== */
+.hamburger {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 42px;
+  height: 36px;
+  background: #0b0b0b;
+  border: 1px solid #222;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 4px;
+  background: #555;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.is-open span:nth-child(2) { opacity: 0; }
+.hamburger.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ===== Nav Links ===== */
+.nav-links {
+  display: none;
+  position: absolute;
+  right: 16px;
+  top: 60px;
+  background: rgba(0,0,0,0.95);
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 10px 12px;
+  width: 230px;
+  max-height: 70vh;
+  overflow-y: auto;
+  flex-direction: column;
+  box-shadow: 0 12px 28px rgba(0,0,0,.6);
+  z-index: 1000;
+}
+
+.nav-links.open {
+  display: flex;
+}
+
+.nav-links a {
+  display: block;
+  padding: 10px 8px;
+  border-radius: 8px;
+  color: #dfe9ff;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  background: #141a22;
+  color: #9ecbff;
+}
+
+
+  .hamburger { top:4px; min-height:40px; }
+  .hamburger:focus-visible { outline:2px solid var(--g2); outline-offset:3px; }
+  .nav-links { top:48px; text-align:center; max-width:calc(100vw - 32px); }
 </style>
 <link rel="stylesheet" href="css/bws-footer.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
 <nav class="back-nav" aria-label="Page navigation">
   <a href="solutions.html" aria-label="Back to Solutions">&#8592; Back</a>
+</nav>
+<button id="hamburger" class="hamburger" type="button" aria-label="Menu" aria-controls="bws-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav id="bws-menu" class="nav-links" aria-label="Main navigation">
+    <a href="https://blitzwaresolutions.github.io/bws/index.html">
+        <i class="fas fa-home"></i> Home
+    </a>
+    <a href="https://blitzwaresolutions.github.io/bws/blitzweather.html">
+        <i class="fas fa-bolt"></i> BlitzWeather
+    </a>
+
+    <a href="https://blitzwaresolutions.github.io/CyberWatch/">
+        <i class="fas fa-broadcast-tower" aria-hidden="true"></i> CyberWatch
+    </a>
+    <a href="merch.html"><i class="fas fa-shopping-bag" aria-hidden="true"></i> Merch</a>
+    <a href="https://blitzwaresolutions.github.io/supportbws">
+        <i class="fas fa-coffee"></i> Support BWS
+    </a>
+    <a href="https://blitzwaresolutions.github.io/bws/solutions.html">
+        <i class="fas fa-gears"></i> Solutions 
+    </a>
+    
+    
+    
+    
+    
+    <a href="mailto:blitzwaresolutions@gmail.com">
+        <i class="fas fa-envelope"></i> Email
+    </a>
 </nav>
 <main>
   <h1>BlitzThreat EEM</h1>
@@ -76,5 +181,24 @@
   <p class="copy">&copy; 2003–2026 BlitzWare Solutions. All rights reserved.</p>
   <p class="legal"><a href="about.html">About</a> <span aria-hidden="true">|</span> <a href="privacy.html">Privacy Policy</a> <span aria-hidden="true">|</span> <a href="terms.html">Terms of Service</a></p>
 </footer>
+<script>
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('bws-menu');
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
+  hamburger.classList.toggle('is-open', open);
+  hamburger.setAttribute('aria-expanded', String(open));
+}
+hamburger.addEventListener('click', () => setMenu(hamburger.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    hamburger.focus();
+  }
+});
+document.addEventListener('click', event => {
+  if (!hamburger.contains(event.target) && !navLinks.contains(event.target)) setMenu(false);
+});
+</script>
 </body>
 </html>
