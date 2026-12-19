@@ -3,10 +3,15 @@
  const $ = id => document.getElementById(id);
  const products = $("product"), sizes = $("size"), qty = $("qty"), result = $("result");
  const methods = new Map([["paypal","PayPal"],["visa","Visa"],["mastercard","Mastercard"],["venmo","Venmo"],["cashapp","Cash App"]]);
- const shirtSizes = ["S","M","L","XL","2XL","3XL"];
+ const catalog = window.BWS_MERCH_CATALOG;
  function updateSizes() {
    const previous = sizes.value;
-   const options = products.value.endsWith("-hat") ? ["One size (preview)"] : shirtSizes;
+   const item = catalog[products.value];
+   const options = item.sizes;
+   const guide = $("supplier-guide");
+   guide.hidden = !item.source;
+   if (item.source) guide.href = item.source; else guide.removeAttribute("href");
+   $("variant-info").textContent = item.provisional ? "Commander gold-trim supplier and sizing not confirmed. Simulation only." : item.color + " · Supplier catalog sizing; exact variant availability and decoration pending.";
    sizes.replaceChildren(...options.map(v => { const option = document.createElement("option"); option.value = v; option.textContent = v; return option; }));
    if (options.includes(previous)) sizes.value = previous;
  }
@@ -22,6 +27,7 @@
  const params = new URLSearchParams(location.search);
  if ([...products.options].some(o => o.value === params.get("product"))) products.value = params.get("product");
  updateSizes();
+ if ([...sizes.options].some(o => o.value === params.get("size"))) sizes.value = params.get("size");
  let selected = methods.has(params.get("method")) ? params.get("method") : null;
  if (selected) selectMethod(selected);
  products.addEventListener("change", () => { updateSizes(); if (selected) selectMethod(selected); });

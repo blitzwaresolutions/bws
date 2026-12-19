@@ -5,3 +5,14 @@ PayPal sandbox: https://developer.paypal.com/checkout/integrate
 Cash App Pay sandbox: https://developers.cash.app/cash-app-pay-partner-api/guides/technical-guides/sandbox/developer-sandbox
 Never commit client secrets, merchant tokens, webhook secrets, or passwords to this public repository. Store them in a private backend secret store. Only public client IDs may be exposed.
 To enable actual sandbox processing, implement a backend that creates and captures orders using sandbox credentials, validates pricing and product availability, and verifies provider callbacks. No client-side switch enables payments. Confirm Visa/Mastercard and Venmo merchant eligibility. Cash App requires its own approved integration; manual payment is not automated checkout. Production activation requires approved fulfillment, shipping, taxes, returns, and security review.
+
+## Candidate supplier size mapping (2026-12-19)
+Assumption: Printful is the intended catalog. Exact color/size variant IDs, decoration, stock and prices are not verified. No real orders enabled.
+- Tactical T-Shirt (tactical-shirt): XS, S, M, L, XL, 2XL, 3XL. https://www.printful.com/custom/mens/t-shirts/all-over-print-mens-athletic-t-shirt
+- Tactical T-Shirt — Basic (tactical-basic): XS, S, M, L, XL, 2XL, 3XL. https://www.printful.com/custom/mens/t-shirts/all-over-print-mens-athletic-t-shirt
+- Polo Shirt (polo-shirt): XS, S, M, L, XL, 2XL, 3XL. https://www.printful.com/custom/products/all/mens-all-over-print-slim-fit-polo-shirt
+- Polo Shirt — Basic (polo-basic): XS, S, M, L, XL, 2XL, 3XL. https://www.printful.com/custom/products/all/mens-all-over-print-slim-fit-polo-shirt
+- Budget T-Shirt (budget-shirt): XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL. https://www.printful.com/custom/mens/t-shirts/unisex-basic-softstyle-t-shirt-gildan-64000
+- Budget T-Shirt — Basic (budget-basic): XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL. https://www.printful.com/custom/mens/t-shirts/unisex-basic-softstyle-t-shirt-gildan-64000
+- Standard Hat (standard-hat): One size (adjustable). https://www.printful.com/custom/embroidered/hats/low-profile-baseball-cap-otto-cap-18-253
+- Commander Hat (commander-hat): Size pending supplier confirmation. Exact gold-trim supplier pending.
