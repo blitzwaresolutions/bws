@@ -2,7 +2,7 @@
 (() => {
  const $ = id => document.getElementById(id);
  const products = $("product"), sizes = $("size"), qty = $("qty"), result = $("result");
- const methods = new Map([["paypal","PayPal"],["visa","Visa"],["mastercard","Mastercard"],["venmo","Venmo"],["cashapp","Cash App"]]);
+ const methods = new Map([["paypal","PayPal"],["visa","Visa"],["mastercard","Mastercard"],["venmo","Venmo"],["cashapp","Cash App"],["amex","American Express"],["discover","Discover"],["applepay","Apple Pay"],["googlepay","Google Pay"],["link","Link"]]);
  const catalog = window.BWS_MERCH_CATALOG;
  const cart = window.BWS_CART;
  const params = new URLSearchParams(location.search);
@@ -21,7 +21,7 @@
    const guide = $("supplier-guide");
    guide.hidden = !item.source;
    if (item.source) guide.href = item.source; else guide.removeAttribute("href");
-   $("variant-info").textContent = item.provisional ? "Commander gold-trim supplier and sizing not confirmed. Simulation only." : item.color + " · Supplier catalog sizing; exact variant availability and decoration pending.";
+   $("variant-info").textContent = item.provisional ? "Exact product, variant, artwork and supplier not confirmed. Simulation only." : item.color + " · Supplier catalog sizing; exact variant availability and decoration pending.";
    sizes.replaceChildren(...options.map(v => { const option = document.createElement("option"); option.value = v; option.textContent = v; return option; }));
    if (options.includes(previous)) sizes.value = previous;
  }
