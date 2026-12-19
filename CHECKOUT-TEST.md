@@ -16,3 +16,6 @@ Assumption: Printful is the intended catalog. Exact color/size variant IDs, deco
 - Budget T-Shirt — Basic (budget-basic): XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL. https://www.printful.com/custom/mens/t-shirts/unisex-basic-softstyle-t-shirt-gildan-64000
 - Standard Hat (standard-hat): One size (adjustable). https://www.printful.com/custom/embroidered/hats/low-profile-baseball-cap-otto-cap-18-253
 - Commander Hat (commander-hat): Size pending supplier confirmation. Exact gold-trim supplier pending.
+
+## Test cart
+`cart.html` supports multiple product/size lines, quantity edits, removal and clear. The cart stores only catalog IDs, sizes and quantities locally in the browser under `bws-merch-cart-v1`. No customer data or actual prices are stored. Maximum 10 units per product/size. Checkout uses `?cart=1`; legacy single-product test links remain supported. Empty cart blocks payment simulation. Browser storage is untrusted and must never authorize real order pricing or fulfillment. Actual backend validation remains mandatory.

@@ -1,6 +1,10 @@
 "use strict";
-document.querySelectorAll(".product-options").forEach(group => {
- const select = group.querySelector("select"), link = group.querySelector("a.test-entry");
- function sync() { const params = new URLSearchParams({product:group.dataset.product,size:select.value}); link.href="checkout.html?"+params.toString(); }
- select.addEventListener("change",sync); sync();
+document.querySelectorAll(".product-options").forEach(group=>{
+ const size=group.querySelector("select"), qty=group.querySelector("[data-quantity]"), button=group.querySelector("[data-add-cart]"), message=group.querySelector(".cart-message");
+ button.disabled=false;
+ button.addEventListener("click",()=>{
+  const ok=window.BWS_CART.add(group.dataset.product,size.value,Number(qty.value));
+  message.textContent=ok?"Added to cart.":"Unable to add. Limit 10 per size; check browser storage.";
+  window.BWS_CART.updateBadges();
+ });
 });
