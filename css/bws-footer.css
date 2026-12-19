@@ -4,7 +4,10 @@ footer.bws-footer {
   box-sizing: border-box;
   width: 100%;
   margin: 0;
-  padding: 20px 12px 26px;
+  padding: 16px 12px 18px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
   border: 0;
   border-top: 1px solid #222;
   background: #000;
@@ -13,7 +16,7 @@ footer.bws-footer {
   font: 400 .9rem/1.5 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 }
 footer.bws-footer::before, footer.bws-footer::after { content: none; }
-footer.bws-footer p { margin: 6px 0; color: inherit; font: inherit; }
+footer.bws-footer > p { box-sizing: border-box; width: 100%; margin: 0; padding: 0; color: inherit; font: inherit; text-align: center; }
 footer.bws-footer a { color: #9ecbff; text-decoration: underline; text-underline-offset: 3px; }
 footer.bws-footer a:hover { color: #cfe3ff; }
 footer.bws-footer a:focus-visible { outline: 2px solid #9ecbff; outline-offset: 3px; }
