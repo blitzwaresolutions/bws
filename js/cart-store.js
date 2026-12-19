@@ -12,7 +12,7 @@
  const key = "bws-merch-cart-v1";
  function read(){try{return core.clean(JSON.parse(localStorage.getItem(key)||"[]"));}catch{return [];}}
  function write(lines){try{localStorage.setItem(key,JSON.stringify(core.clean(lines)));return true;}catch{return false;}}
- function updateBadges(){const count=core.count(read());document.querySelectorAll("[data-cart-count]").forEach(el=>{el.textContent=String(count);});}
+ function updateBadges(){const count=core.count(read());document.querySelectorAll("[data-cart-count]").forEach(el=>{el.textContent=String(count);if(el.classList.contains("cart-count")){el.hidden=count===0;el.closest(".cart-nav-link")?.setAttribute("aria-label","Shopping cart, "+count+(count===1?" item":" items"));}});}
  function add(id,size,qty){const next=core.add(read(),id,size,qty);return next!==null&&write(next);}
  function change(id,size,qty){const next=core.change(read(),id,size,qty);return next!==null&&write(next);}
  window.BWS_CART=Object.freeze({read,add,change,clear:()=>write([]),count:()=>core.count(read()),updateBadges,max:core.max});
