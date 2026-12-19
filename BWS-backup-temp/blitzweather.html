@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BlitzWeather⚡️</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<!-- Main Styles -->
+<link rel="stylesheet" href="css/styles.css">
+
+<style>
+/* ===== Background Video ===== */
+#blitzweather {
+  position: relative;
+  min-height: 100vh;
+  color: #fff;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+#blitzweather video.bg-video {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+#blitzweather::after {
+  content:"";
+  position: fixed;
+  inset:0;
+  background: rgba(0,0,0,0.45);
+  z-index:-1;
+}
+
+/* ===== HEADER / HAMBURGER ===== */
+.header {
+  position: relative;
+  padding: 16px;
+  z-index: 1000;
+}
+.hamburger {
+  position: absolute;
+  top:16px;
+  right:16px;
+  width:42px; height:36px;
+  background:#0b0b0b;
+  border:1px solid #222;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  cursor:pointer;
+  z-index: 1001;
+}
+.hamburger span {
+  width:26px;
+  height:4px;
+  background:#fff;
+  border-radius:2px;
+  display:block;
+  transition:.2s;
+}
+.hamburger.is-open span:nth-child(1){ transform: translateY(7px) rotate(45deg);}
+.hamburger.is-open span:nth-child(2){ opacity:0;}
+.hamburger.is-open span:nth-child(3){ transform: translateY(-7px) rotate(-45deg);}
+
+/* ===== NAV LINKS ===== */
+#nav-links {
+  display:none;
+  position:absolute;
+  top:56px;
+  right:16px;
+  background: rgba(0,0,0,0.95);
+  border-radius:8px;
+  padding:10px;
+  flex-direction: column;
+  z-index:1000;
+}
+#nav-links.open {
+  display:flex;
+}
+#nav-links a {
+  display:block;
+  padding:10px 12px;
+  color:#dfe9ff;
+  text-decoration:none;
+  border-radius:6px;
+}
+#nav-links a:hover { background:#111; color:#9ecbff; }
+
+/* ===== Content Wrapper ===== */
+.bw-wrap {
+  width:100%;
+  max-width:960px;
+  margin:0 auto;
+  padding:96px 16px 120px;
+}
+.bw-card {
+  background: rgba(10,12,20,0.72);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;
+  padding:18px 16px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  margin: 14px 0;
+}
+.bw-card h2 { margin:0 0 8px; font-size:1.15rem; }
+.bw-card p, .bw-card li { line-height:1.5; font-size:0.98rem; }
+.bw-hero-title { margin:6px 0 10px; font-size:1.2rem; font-weight:800; text-align:center;}
+.bw-subtitle { margin:0 0 12px; font-size:0.95rem; opacity:0.9; text-align:center; }
+
+/* ===== Footer ===== */
+footer { text-align:center; padding:20px 10px 26px; background:#000; color:#fff; border-top:1px solid #111;}
+footer a { color:#9ecbff; text-decoration:none; }
+footer a:hover { color:#66a3ff; }
+
+</style>
+<link rel="stylesheet" href="css/bws-footer.css">
+<link rel="stylesheet" href="css/bws-nav.css">
+<script defer src="js/bws-nav.js"></script>
+</head>
+<body id="blitzweather">
+
+<!-- Background Video -->
+<video class="bg-video" autoplay muted loop playsinline poster="img/logo.png">
+  <source src="img/bwssupp01.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+<!-- Header / Hamburger -->
+<header class="header">
+  <details class="bws-global-menu"><summary aria-label="Menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></summary><nav class="bws-global-links" aria-label="BlitzWare Solutions navigation"><a href="https://blitzwaresolutions.github.io/bws/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="https://blitzwaresolutions.github.io/bws/blitzthreat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>BlitzThreat EEM</a><a href="https://blitzwaresolutions.github.io/CyberWatch/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12v9M8 16l4-4 4 4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8"/><circle cx="12" cy="11" r="1"/></svg>CyberWatch</a><a href="https://blitzwaresolutions.github.io/bws/merch.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M9 9V5a3 3 0 0 1 6 0v4"/></svg>Merch</a><a href="https://blitzwaresolutions.github.io/supportbws/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3h14v9a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 5h2a3 3 0 0 1 0 6h-2M2 21h20"/></svg>Support BWS</a><a href="https://blitzwaresolutions.github.io/bws/solutions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="m10 2-1 3-3 1-3 1 1 4-2 1 2 3 1 3 4 1 1 3h4l1-3 4-1 1-3 2-3-2-1 1-4-3-1-3-1-1-3z"/></svg>Solutions</a><a href="mailto:blitzwaresolutions@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>Email</a></nav></details>
+
+  
+</header>
+
+<!-- Main Content -->
+<main class="content">
+  <div class="bw-wrap">
+    <div class="bw-card">
+      <div class="bw-hero-title">&copy; BlitzWeather by BlitzWare Solutions</div>
+      <p class="bw-subtitle">Faster warnings. Fewer “no one saw it coming” moments. Born from real disasters, tuned for real people.</p>
+    </div>
+
+    <section class="bw-card">
+      <h2>Story</h2>
+      <p>We build for the 0–15 minute window where every second matters. BlitzWeather is engineered to cut signal-to-alert time and surface the <em>right</em> cue when your brain is juggling a dozen others.</p>
+    </section>
+
+    <section class="bw-card">
+      <h2>Details</h2>
+      <ul>
+        <li>Live radar + NWS alert overlays for fast visual reads.</li>
+        <li>Edge AI nowcast (0–15 min) in active development.</li>
+        <li>No ads. No tracking. Mission > metrics.</li>
+      </ul>
+    </section>
+
+    <section class="bw-card">
+      <h2>Download</h2>
+      <p>Run the MVP now or grab the latest build when it drops.<br>Coming Soon...</p>
+    </section>
+  </div>
+</main>
+
+<!-- Footer -->
+<p class="bws-data-credit">BlitzWeather by BlitzWare Solutions</p>
+<footer class="bws-footer">
+  <p><a href="mailto:blitzwaresolutions@gmail.com">Email Us</a></p>
+  <p class="tagline">Connecting you to the future since 2003.</p>
+  <p class="copy">&copy; 2003–2026 BlitzWare Solutions. All rights reserved.</p>
+  <p class="legal"><a href="about.html">About</a> <span aria-hidden="true">|</span> <a href="privacy.html">Privacy Policy</a> <span aria-hidden="true">|</span> <a href="terms.html">Terms of Service</a></p>
+</footer>
+
+<!-- Hamburger Menu JS -->
+
+
+</body>
+</html>
