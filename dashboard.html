@@ -48,6 +48,7 @@
   #msg { color:var(--dim); text-align:center; padding:2rem 0; }
   footer { background:var(--panel); color:#aaa; font-size:.9rem; text-align:center; padding:10px 0; border-top:1px solid var(--line); }
 </style>
+<link rel="stylesheet" href="css/bws-footer.css">
 </head>
 <body>
 <header>
@@ -75,9 +76,12 @@
   </table></div>
   <p id="msg" hidden></p>
 </main>
-<footer>
-  <div>&copy; 2026 <a href="https://BlitzWareSolutions.github.io/bws">BlitzWare Solutions LLC</a> All Rights Reserved</div>
-  <div>Data: NIST NVD, CISA KEV, FIRST EPSS &middot; Powered By OSINT</div>
+<p class="bws-data-credit">Data: NIST NVD, CISA KEV, FIRST EPSS &middot; Powered By OSINT</p>
+<footer class="bws-footer">
+  <p><a href="mailto:blitzwaresolutions@gmail.com">Email Us</a></p>
+  <p class="tagline">Connecting you to the future since 2003.</p>
+  <p class="copy">&copy; 2003–2026 BlitzWare Solutions. All rights reserved.</p>
+  <p class="legal"><a href="about.html">About</a> <span aria-hidden="true">|</span> <a href="privacy.html">Privacy Policy</a> <span aria-hidden="true">|</span> <a href="terms.html">Terms of Service</a></p>
 </footer>
 <script>
 /* Client-side gate for the demo flow only. Real access control needs the backend. */

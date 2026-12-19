@@ -8,6 +8,7 @@
   <!-- Icons + Global Styles -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/bws-footer.css">
 </head>
 <body>
 
@@ -43,12 +44,8 @@
     <a href="https://blitzwaresolutions.github.io/bws/solutions.html">
         <i class="fas fa-gears"></i> Solutions 
     </a>
-    <a href="https://blitzwaresolutions.github.io/bws/about.html">
-        <i class="fas fa-info-circle"></i> About
-    </a>
-    <a href="https://blitzwaresolutions.github.io/bws/terms.html">
-        <i class="fas fa-file-contract"></i> Terms
-    </a>
+    
+    
     <a href="mailto:blitzwaresolutions@gmail.com">
         <i class="fas fa-envelope"></i> Email
     </a>
@@ -117,12 +114,12 @@ hamburger.addEventListener('click', () => {
   </main>
 
   <!-- FOOTER -->
-  <footer>
-    <p><a href="mailto:blitzwaresolutions@gmail.com"><i class="fas fa-envelope"></i> Email Us</a></p>
-        <p class="tagline"><i>Connecting you to the future since 2003.</i></p>
-    <p class="copy">&copy; 2003–2026 BlitzWare Solutions. All rights reserved.</p>
-    <p class="legal"><a href="/bws/privacy.html">Privacy Policy</a> | <a href="/bws/terms.html">Terms of Service</a></p>
-  </footer>
+  <footer class="bws-footer">
+  <p><a href="mailto:blitzwaresolutions@gmail.com">Email Us</a></p>
+  <p class="tagline">Connecting you to the future since 2003.</p>
+  <p class="copy">&copy; 2003–2026 BlitzWare Solutions. All rights reserved.</p>
+  <p class="legal"><a href="about.html">About</a> <span aria-hidden="true">|</span> <a href="privacy.html">Privacy Policy</a> <span aria-hidden="true">|</span> <a href="terms.html">Terms of Service</a></p>
+</footer>
 
   <!-- Inline toggle to ensure menu works even without js/menu.js -->
   <script>
