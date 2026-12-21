@@ -1,12 +1,19 @@
 "use strict";
 const fs=require("node:fs");
 const path=require("node:path");
-const {manifest,offline,matches,client,shippingFor,printifyCosts,printfulCosts,positive}=require("./core.cjs");
+const {manifest,offline,matches,client,shippingFor,printifyCosts,printfulCosts,positive,contribution}=require("./core.cjs");
 const dir=path.join(__dirname,".private");
 async function main(){
  const args=process.argv.slice(2);
  if(args.length===0||args[0]==="--offline"){console.log(JSON.stringify(offline(),null,2));return;}
- if(args[0]!=="--discover"||!["printify","printful"].includes(args[1])||args.length!==2)throw Error("Use --offline or --discover printify|printful");
+ if(args[0]==="--quotes"&&args.length===1){
+  if(process.env.GITHUB_ACTIONS==="true")throw Error("Live discovery and private quotes must run outside public CI.");
+  const quotes=JSON.parse(fs.readFileSync(path.join(dir,"quotes.json"),"utf8"));
+  if(!Array.isArray(quotes))throw Error("Invalid quote list");
+  const rows=quotes.map(q=>{const item=manifest.mappings.find(r=>r.id===q.id);if(!item||typeof q.variant!=="string"||!q.variant.trim()||typeof q.quotedAt!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(q.quotedAt)||typeof q.source!=="string"||!q.source.trim())throw Error("Invalid quote metadata");return {id:q.id,variant:q.variant,quotedAt:q.quotedAt,source:q.source,contribution:contribution(q),status:"REVIEW REQUIRED",approved:false};});
+  fs.writeFileSync(path.join(dir,"margin-review.json"),JSON.stringify({mode:"research only",rows,unquoted:manifest.mappings.filter(r=>!rows.some(q=>q.id===r.id)).map(r=>r.id)},null,2)+"\n",{mode:0o600,flag:"wx"});console.log("Private margin review written. No checkout changes.");return;
+ }
+ if(args[0]!=="--discover"||!["printify","printful"].includes(args[1])||args.length!==2)throw Error("Use --offline, --quotes or --discover printify|printful");
  const s=args[1],token=process.env[s==="printify"?"PRINTIFY_API_TOKEN":"PRINTFUL_API_TOKEN"];
  if(!token)throw Error("Read-only token not set. No request made.");
  if(process.env.GITHUB_ACTIONS==="true")throw Error("Live discovery must run outside public CI.");
