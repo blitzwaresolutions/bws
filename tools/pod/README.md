@@ -29,3 +29,12 @@ Merchize requires the seller dashboard's store-specific base URL, token and endp
 Approved production artwork and physical sample; SKU/variant and placement approval; actual USD landed cost and tracked shipping quote; authenticated payment webhook verification, idempotency and replay protection; verified supplier order routing; manual approval before initial production; refunds and reconciliation. Do not enable live checkout until these are passed. Use commercial-compatible hosting for live ecommerce, not GitHub Pages.
 
 Official API docs: https://developers.printify.com/ | https://developers.printful.com/docs/ | https://merchize.com/api-integration/
+
+## Quote review and margin automation
+Create a private `tools/pod/.private/quotes.json` array from supplier quotations or confirmed API data. Each row needs an exact BWS ID, variant, ISO quote date, source, currency USD, and integer cents for all monetary fields. Example below is **fictional test data**, not a supplier quote:
+
+```json
+[{"id":"coffee-mug","variant":"11 oz","quotedAt":"2026-12-20","source":"example only","currency":"USD","retailCents":1995,"customerShippingCents":495,"productionCents":640,"decorationCents":100,"supplierShippingCents":495,"otherCents":0,"feeBaseCents":2490,"feeFixedCents":30,"feeBps":290}]
+```
+
+Run `node tools/pod/research.cjs --quotes` to calculate contribution per quoted variant, list unquoted product IDs and flag incomplete costs. It does not approve quotes, update public prices or calculate tax. Keep the report private. Remove or archive an existing margin-review.json before rerunning.
