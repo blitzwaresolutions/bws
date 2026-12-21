@@ -13,12 +13,12 @@
 <body>
 
 <!-- Back Button -->
-<button class="back-button" onclick="history.back()">&#8592; Back</button>
+<a class="back-button" href="index.html">&#8592; Home</a>
 
 <!-- HEADER -->
 <header class="header">
   <!-- ⚡ BlitzWare Logo -->
-  <video autoplay muted loop playsinline class="logo-video" poster="img/logo.png">
+  <video autoplay muted loop playsinline class="logo-video" >
     <source src="img/bwslogo01.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
@@ -33,52 +33,51 @@
 <!-- MAIN -->
 <main>
   <h1 class="hero-title">Security at BlitzWare Solutions</h1>
-  <p class="hero-sub">Built-in, edge-first, fail-safe protection across all our products.</p>
+  <p class="hero-sub">Security-first design, with controls validated for each product and deployment.</p>
 
   <section class="intro">
-    <h2 align=`left`>Our Security Philosophy</h2>
-    <p>Every product we develop integrates security at the design level. From isolation and fail-safe logic to encryption and observability, our systems are engineered to protect, monitor, and respond.</p>
+    <h2 >Our Security Philosophy</h2>
+    <p>Our engineering approach considers isolation, policy enforcement, encryption and observability from the design stage. Implementation and validation vary by project; development prototypes are not production security boundaries.</p>
   </section>
 
   <section class="features y-layout">
     <!-- BlitzGate -->
-    <a class="feature-box card-1" href="solutions.html" aria-label="BlitzGate Security">
+    <a class="feature-box card-1" href="blitzgate.html" aria-label="BlitzGate Security">
       <div class="icon"><i class="fas fa-shield-alt"></i></div>
       <h3>BlitzGate</h3>
-      <p>Inline pipeline protection with deterministic policy enforcement and modular AI advisory layers.</p>
+      <p>Local policy-decision prototype; deterministic enforcement and AI advisory integration are development goals.</p>
     </a>
 
     <!-- BlitzWeather -->
-    <a class="feature-box card-2" href="solutions.html" aria-label="BlitzWeather Security">
+    <a class="feature-box card-2" href="blitzweather.html" aria-label="BlitzWeather Security">
       <div class="icon"><i class="fas fa-bolt"></i></div>
       <h3>BlitzWeather</h3>
-      <p>Edge-first prediction engine, encrypted local DB, GPS & alert processing, fully sandboxed.</p>
+      <p>Weather-awareness prototype and edge AI research; privacy, isolation and data integrity are design requirements.</p>
     </a>
 
     <!-- BlitzThreat EEM -->
-    <a class="feature-box card-3" href="solutions.html" aria-label="BlitzThreat EEM Security">
+    <a class="feature-box card-3" href="blitzthreat.html" aria-label="BlitzThreat EEM Security">
       <div class="icon"><i class="fas fa-network-wired"></i></div>
       <h3>BlitzThreat EEM</h3>
-      <p>Secure live threat map; server-side API proxy, feed validation, and fail-soft visualization.</p>
+      <p>Public threat intelligence demo with validated snapshot ingestion and documented evidence limitations.</p>
     </a>
 
     <!-- BlitzRAG (R&D) -->
-    <a class="feature-box card-4" href="solutions.html" aria-label="BlitzRAG Security">
+    <a class="feature-box card-4" href="blitzrag.html" aria-label="BlitzRAG Security">
       <div class="icon"><i class="fas fa-robot"></i></div>
       <h3>BlitzRAG (R&D)</h3>
-      <p>Local-first vector store & LLM; deterministic retrieval; optional encrypted API endpoints.</p>
+      <p>Local-first retrieval and language-model prototype; access control and secure integration require deployment validation.</p>
     </a>
   </section>
 
   <section class="intro">
     <h2>Core Security Principles</h2>
     
-      <p><strong>Isolation:</strong> All modules sandboxed to prevent data leakage.</p>
-      <p><strong>Fail-Safe Logic:</strong> Critical enforcement cannot be bypassed; advisory modules fail-open.</p>
-      <p><strong>Data Integrity:</strong> Signed updates, checksums, versioned schemas, and audit logs.</p>
-      <p><strong>Minimal Attack Surface:</strong> Outbound-only connections, optional VPN/DNS pinning.</p>
+      <p><strong>Isolation:</strong> Isolate components and restrict data access according to deployment requirements.</p>
+      <p><strong>Fail-Safe Logic:</strong> Design critical enforcement to fail closed and separate advisory behavior from authorization.</p>
+      <p><strong>Data Integrity:</strong> Use integrity checks, versioned schemas and audit records where appropriate; verify their enforcement.</p>
+      <p><strong>Minimal Attack Surface:</strong> Limit network exposure, privileges and dependencies to what the application needs.</p>
       <p><strong>Privacy by Design:</strong> User data processed locally whenever possible.</p>
-    </p>
   </section>
 
 </main>
