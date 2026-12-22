@@ -2,7 +2,7 @@
 (() => {
  const core = (function cartCore(catalog){
  const max=10;
- function valid(id,size){return typeof id==="string"&&Object.prototype.hasOwnProperty.call(catalog,id)&&typeof size==="string"&&catalog[id].sizes.includes(size);}
+ function valid(id,size){return typeof id==="string"&&Object.prototype.hasOwnProperty.call(catalog,id)&&typeof size==="string"&&catalog[id].visible===true&&catalog[id].sizes.includes(size);}
  function clean(raw){const result=[];if(!Array.isArray(raw))return result;for(const item of raw.slice(0,200)){if(!item||!valid(item.id,item.size)||!Number.isInteger(item.qty)||item.qty<1||item.qty>max)continue;const found=result.find(x=>x.id===item.id&&x.size===item.size);if(found)found.qty=Math.min(max,found.qty+item.qty);else result.push({id:item.id,size:item.size,qty:item.qty});}return result;}
  function add(raw,id,size,qty){const lines=clean(raw);if(!valid(id,size)||!Number.isInteger(qty)||qty<1||qty>max)return null;const found=lines.find(x=>x.id===id&&x.size===size);if(found){if(found.qty+qty>max)return null;found.qty+=qty;}else lines.push({id,size,qty});return lines;}
  function change(raw,id,size,qty){const lines=clean(raw);if(!valid(id,size)||!Number.isInteger(qty)||qty<0||qty>max)return null;const index=lines.findIndex(x=>x.id===id&&x.size===size);if(index<0)return null;if(qty===0)lines.splice(index,1);else lines[index].qty=qty;return lines;}

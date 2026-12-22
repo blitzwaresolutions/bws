@@ -1,4 +1,4 @@
-// Preview catalog only; no live availability or fulfillment IDs.
+// Public catalog metadata; visible=false keeps artwork-pending products out of the storefront and test checkout.
 window.BWS_MERCH_CATALOG = Object.freeze({
   "tactical-shirt": {
     "name": "Tactical T-Shirt",
@@ -14,7 +14,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "source": "https://www.printful.com/custom/mens/t-shirts/all-over-print-mens-athletic-t-shirt",
     "color": "Black / Gold design",
     "supplierConfirmed": false,
-    "provisional": false
+    "provisional": false,
+    "visible": true,
+    "category": "apparel"
   },
   "tactical-basic": {
     "name": "Tactical T-Shirt — Basic",
@@ -30,7 +32,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "source": "https://www.printful.com/custom/mens/t-shirts/all-over-print-mens-athletic-t-shirt",
     "color": "Black / Gold design",
     "supplierConfirmed": false,
-    "provisional": false
+    "provisional": false,
+    "visible": true,
+    "category": "apparel"
   },
   "polo-shirt": {
     "name": "Polo Shirt",
@@ -46,7 +50,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "source": "https://www.printful.com/custom/products/all/mens-all-over-print-slim-fit-polo-shirt",
     "color": "Black / Gold design",
     "supplierConfirmed": false,
-    "provisional": false
+    "provisional": false,
+    "visible": true,
+    "category": "apparel"
   },
   "polo-basic": {
     "name": "Polo Shirt — Basic",
@@ -62,7 +68,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "source": "https://www.printful.com/custom/products/all/mens-all-over-print-slim-fit-polo-shirt",
     "color": "Black / Gold design",
     "supplierConfirmed": false,
-    "provisional": false
+    "provisional": false,
+    "visible": true,
+    "category": "apparel"
   },
   "budget-shirt": {
     "name": "Budget T-Shirt",
@@ -80,7 +88,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "source": "https://www.printful.com/custom/mens/t-shirts/unisex-basic-softstyle-t-shirt-gildan-64000",
     "color": "Black / Gold design",
     "supplierConfirmed": false,
-    "provisional": false
+    "provisional": false,
+    "visible": true,
+    "category": "apparel"
   },
   "budget-basic": {
     "name": "Budget T-Shirt — Basic",
@@ -98,7 +108,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "source": "https://www.printful.com/custom/mens/t-shirts/unisex-basic-softstyle-t-shirt-gildan-64000",
     "color": "Black / Gold design",
     "supplierConfirmed": false,
-    "provisional": false
+    "provisional": false,
+    "visible": true,
+    "category": "apparel"
   },
   "standard-hat": {
     "name": "Standard Hat",
@@ -108,7 +120,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "source": "https://www.printful.com/custom/embroidered/hats/low-profile-baseball-cap-otto-cap-18-253",
     "color": "Black / Gold design",
     "supplierConfirmed": false,
-    "provisional": false
+    "provisional": false,
+    "visible": true,
+    "category": "apparel"
   },
   "commander-hat": {
     "name": "Commander Hat",
@@ -118,7 +132,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "source": null,
     "color": "Black / Gold design",
     "supplierConfirmed": false,
-    "provisional": true
+    "provisional": true,
+    "visible": true,
+    "category": "apparel"
   },
   "coffee-mug": {
     "name": "Coffee Mug",
@@ -132,7 +148,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 1695,
     "category": "drinkware",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "travel-mug": {
     "name": "Travel Mug",
@@ -145,7 +162,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 3495,
     "category": "drinkware",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "tumbler": {
     "name": "Tumbler",
@@ -158,7 +176,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 3995,
     "category": "drinkware",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "insulated-cup": {
     "name": "Insulated Cup",
@@ -171,7 +190,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 5495,
     "category": "drinkware",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "water-bottle": {
     "name": "Water Bottle",
@@ -184,7 +204,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 3495,
     "category": "drinkware",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "campfire-mug": {
     "name": "Campfire Mug",
@@ -197,7 +218,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 1995,
     "category": "drinkware",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "beanie": {
     "name": "Beanie",
@@ -209,8 +231,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "supplierConfirmed": false,
     "provisional": true,
     "targetPriceCents": 2495,
-    "category": "outerwear",
-    "concept": true
+    "category": "apparel",
+    "concept": true,
+    "visible": false
   },
   "tank-top": {
     "name": "Tank Top",
@@ -227,8 +250,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "supplierConfirmed": false,
     "provisional": true,
     "targetPriceCents": 2795,
-    "category": "outerwear",
-    "concept": true
+    "category": "apparel",
+    "concept": true,
+    "visible": false
   },
   "sweatshirt": {
     "name": "Crewneck Sweatshirt",
@@ -245,8 +269,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "supplierConfirmed": false,
     "provisional": true,
     "targetPriceCents": 3995,
-    "category": "outerwear",
-    "concept": true
+    "category": "apparel",
+    "concept": true,
+    "visible": false
   },
   "hoodie": {
     "name": "Pullover Hoodie",
@@ -263,8 +288,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "supplierConfirmed": false,
     "provisional": true,
     "targetPriceCents": 4995,
-    "category": "outerwear",
-    "concept": true
+    "category": "apparel",
+    "concept": true,
+    "visible": false
   },
   "zip-hoodie": {
     "name": "Zip-Up Hoodie",
@@ -281,8 +307,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "supplierConfirmed": false,
     "provisional": true,
     "targetPriceCents": 5495,
-    "category": "outerwear",
-    "concept": true
+    "category": "apparel",
+    "concept": true,
+    "visible": false
   },
   "windbreaker": {
     "name": "Windbreaker",
@@ -299,8 +326,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "supplierConfirmed": false,
     "provisional": true,
     "targetPriceCents": 5995,
-    "category": "outerwear",
-    "concept": true
+    "category": "apparel",
+    "concept": true,
+    "visible": false
   },
   "softshell-jacket": {
     "name": "Softshell Jacket",
@@ -317,8 +345,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "supplierConfirmed": false,
     "provisional": true,
     "targetPriceCents": 7995,
-    "category": "outerwear",
-    "concept": true
+    "category": "apparel",
+    "concept": true,
+    "visible": false
   },
   "bomber-jacket": {
     "name": "Tactical Bomber Jacket",
@@ -335,8 +364,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "supplierConfirmed": false,
     "provisional": true,
     "targetPriceCents": 8995,
-    "category": "outerwear",
-    "concept": true
+    "category": "apparel",
+    "concept": true,
+    "visible": false
   },
   "winter-coat": {
     "name": "Winter Coat",
@@ -353,8 +383,9 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "supplierConfirmed": false,
     "provisional": true,
     "targetPriceCents": 11995,
-    "category": "outerwear",
-    "concept": true
+    "category": "apparel",
+    "concept": true,
+    "visible": false
   },
   "lanyard": {
     "name": "Lanyard",
@@ -367,7 +398,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 995,
     "category": "accessories",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "logo-sticker": {
     "name": "Logo Sticker",
@@ -380,7 +412,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 395,
     "category": "accessories",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "logo-decal": {
     "name": "Logo Decal",
@@ -393,7 +426,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 595,
     "category": "accessories",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "logo-magnet": {
     "name": "Logo Magnet",
@@ -406,7 +440,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 995,
     "category": "accessories",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "pen": {
     "name": "Engraved Pen",
@@ -419,7 +454,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 995,
     "category": "accessories",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "mouse-pad": {
     "name": "Mouse Pad",
@@ -432,7 +468,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 1495,
     "category": "accessories",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "desk-mat": {
     "name": "Extended Desk Mat",
@@ -445,7 +482,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 2995,
     "category": "accessories",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "keychain": {
     "name": "Keychain",
@@ -458,7 +496,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 1295,
     "category": "accessories",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "phone-case": {
     "name": "Phone Case",
@@ -471,7 +510,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 2495,
     "category": "accessories",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "embroidered-patch": {
     "name": "Embroidered Patch",
@@ -484,7 +524,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 995,
     "category": "accessories",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "notebook": {
     "name": "Notebook",
@@ -497,7 +538,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 1995,
     "category": "accessories",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "neon-wall-sign": {
     "name": "LED Neon Wall Sign",
@@ -511,7 +553,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 14995,
     "category": "premium",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "led-desktop-sign": {
     "name": "LED Desktop Sign",
@@ -524,7 +567,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 3995,
     "category": "premium",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "metal-card": {
     "name": "Metal Supporter Card",
@@ -537,7 +581,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 1995,
     "category": "premium",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "laptop-backpack": {
     "name": "Laptop Backpack",
@@ -550,7 +595,8 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 6995,
     "category": "premium",
-    "concept": true
+    "concept": true,
+    "visible": false
   },
   "cyberwatch-mug": {
     "name": "CyberWatch Critical Infrastructure Mug",
@@ -564,6 +610,7 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "provisional": true,
     "targetPriceCents": 1995,
     "category": "cyberwatch",
-    "concept": true
+    "concept": true,
+    "visible": false
   }
 });

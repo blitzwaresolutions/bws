@@ -5,6 +5,8 @@
  const methods = new Map([["paypal","PayPal"],["visa","Visa"],["mastercard","Mastercard"],["venmo","Venmo"],["cashapp","Cash App"],["amex","American Express"],["discover","Discover"],["applepay","Apple Pay"],["googlepay","Google Pay"],["link","Link"]]);
  const catalog = window.BWS_MERCH_CATALOG;
  const cart = window.BWS_CART;
+ // Catalog visibility is authoritative for the public test UI.
+ for (const option of [...products.options]) if (catalog[option.value]?.visible !== true) option.remove();
  const params = new URLSearchParams(location.search);
  const cartMode = params.get("cart") === "1";
  function renderCart(){
@@ -36,6 +38,7 @@
    $("payment-preview").focus();
  }
  if(cartMode){$("cart-order").hidden=false;$("single-order").hidden=true;renderCart();window.addEventListener("storage",()=>{renderCart();result.textContent="Cart changed. Select a test payment method again.";});window.addEventListener("pageshow",renderCart);}
+ if (params.has("product") && ![...products.options].some(o => o.value === params.get("product"))) { result.textContent="This product is not currently listed. Return to Apparel to select an available preview."; document.querySelectorAll("[data-method]").forEach(a=>{a.removeAttribute("href");a.setAttribute("aria-disabled","true");}); return; }
  if ([...products.options].some(o => o.value === params.get("product"))) products.value = params.get("product");
  updateSizes();
  if ([...sizes.options].some(o => o.value === params.get("size"))) sizes.value = params.get("size");
