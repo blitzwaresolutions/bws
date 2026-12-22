@@ -169,6 +169,38 @@ footer a:hover { color:#66a3ff; }
 .bw-breaking h3 i { color:#ff9292; }
 .bw-severe h3 i { color:#ffdb86; }
 
+
+/* Compact media hub with the existing background visible through glass cards. */
+#blitzweather .header { min-height:66px; background:rgba(0,0,0,.46); }
+.bw-wrap { padding:12px 12px 54px; max-width:1080px; }
+.bw-card { border-color:rgba(158,203,255,.24); background:rgba(8,13,22,.79); padding:clamp(16px,3vw,25px); }
+.bw-media-hero { background:rgba(8,13,22,.69); }
+.bw-media-hero .bw-hero-title { font-size:clamp(2rem,5vw,3rem); }
+.bw-media-hero .bw-subtitle { color:#d8e9fa; }
+#weather-media { border-color:#688bb7; text-align:left; }
+#weather-media > h2 { font-size:clamp(1.5rem,3vw,2rem); color:#f4d078; }
+.bw-media-eyebrow { margin:0 0 8px; color:#aec9e6; font-size:.82rem; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
+.bw-video-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:18px 0; align-items:start; }
+.bw-episode { min-width:0; padding:12px; background:rgba(0,0,0,.55); border:1px solid #415671; border-radius:12px; }
+.bw-episode h3 { margin:8px 0; font-size:1rem; line-height:1.4; }
+.bw-episode p { margin:5px 0; }
+.bw-episode-frame { width:100%; aspect-ratio:16 / 9; display:block; border:0; border-radius:8px; background:#000; }
+.bw-episode-thumb { display:block; position:relative; }
+.bw-episode-thumb img { display:block; width:100%; aspect-ratio:16 / 9; object-fit:contain; background:#000; border-radius:8px; }
+.bw-episode-thumb .bw-play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:#b80000; color:white; border-radius:12px; padding:12px 20px; }
+.bw-episode-type { color:#b8d8ff; font-weight:700; font-size:.8rem; text-transform:uppercase; letter-spacing:.07em; }
+.bw-episode time { color:#c6d3e4; }
+#weather-media .bw-social { justify-content:flex-start; }
+#weather-media .bw-social a:first-child { border-color:#ef6464; }
+.bw-series-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0; }
+.bw-series-grid .bw-series-link { padding:9px 10px; border:1px solid #3c506b; border-radius:8px; background:rgba(16,23,32,.82); text-decoration:none; margin:0; font-size:.9rem; }
+.bw-series-grid .bw-series-link:hover { border-color:#9ecbff; }
+.bw-ai-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; text-align:left; }
+.bw-ai-grid .bw-card { margin:0; }
+.bw-ai-grid .bw-card:last-child { grid-column:1/-1; }
+@media(max-width:700px){.bw-video-grid,.bw-ai-grid{grid-template-columns:1fr}.bw-series-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.bw-series-grid{grid-template-columns:1fr}}
+
 </style>
 <link rel="stylesheet" href="css/bws-footer.css">
 <link rel="stylesheet" href="css/bws-nav.css">
@@ -202,68 +234,57 @@ footer a:hover { color:#66a3ff; }
     </div>
 
 
+
     <section class="bw-card" id="weather-media" aria-labelledby="media-heading">
-      <h2 id="media-heading">Weather news &amp; video briefings</h2>
-      <p>Regional weather coverage, severe weather updates and short video briefings from BlitzWare Solutions. Follow the existing YouTube channel for published videos.</p>
-      <p><strong>Regional pilot:</strong> Northeast Oklahoma, Southwest Missouri, Southeast Kansas and Northwest Arkansas.</p>
+      <p class="bw-media-eyebrow">BlitzWare Solutions &bull; Weather coverage</p>
+      <h2 id="media-heading">BlitzWeather Media</h2>
+      <p>Weather news, regional forecasts, severe weather updates and storm coverage. Follow our YouTube channel for the latest published briefings.</p>
+      <p><strong>Regional coverage:</strong> Kansas, Arkansas, Missouri and Oklahoma, with additional areas covered when significant weather warrants.</p>
       <div class="bw-social" aria-label="Find and follow BlitzWare Solutions">
-        <a href="https://www.youtube.com/@blitzwaresolutions"><i class="fab fa-youtube" aria-hidden="true"></i> YouTube channel</a>
-        <a href="https://www.facebook.com/search/pages/?q=BlitzWare%20Solutions"><i class="fab fa-facebook" aria-hidden="true"></i> Find us on Facebook</a>
-        <a href="https://www.linkedin.com/search/results/companies/?keywords=BlitzWare%20Solutions"><i class="fab fa-linkedin" aria-hidden="true"></i> Find us on LinkedIn</a>
-        <a href="https://blitzwaresolutions.github.io/supportbws/"><i class="fas fa-coffee" aria-hidden="true"></i> Support our work</a>
+        <a href="https://www.youtube.com/@blitzwaresolutions"><i class="fab fa-youtube" aria-hidden="true"></i> Subscribe on YouTube</a>
+        <a href="https://www.facebook.com/search/pages/?q=BlitzWare%20Solutions"><i class="fab fa-facebook" aria-hidden="true"></i> Find on Facebook</a>
+        <a href="https://www.linkedin.com/search/results/companies/?keywords=BlitzWare%20Solutions"><i class="fab fa-linkedin" aria-hidden="true"></i> Find on LinkedIn</a>
+        <a href="https://buymeacoffee.com/blitzwaresolutions"><i class="fas fa-coffee" aria-hidden="true"></i> Support our work</a>
       </div>
-      <p class="bw-note">Facebook and LinkedIn open platform searches until direct company page addresses are verified. This page is not a live weather feed or an emergency alert service.</p>
-      <div class="bw-actions">
-        <a href="https://www.youtube.com/@blitzwaresolutions/search?query=BlitzWeather">Find BlitzWeather videos on our channel</a>
-        <a href="https://www.youtube.com/@blitzwaresolutions/shorts">Browse YouTube Shorts</a>
+      <p class="bw-note">Facebook and LinkedIn links open company searches. Direct page links are not yet confirmed.</p>
+      <h3>Featured video briefings</h3>
+      <p class="bw-note">Recorded reports, not current warnings. The embedded player is provided by YouTube; viewing may share information with YouTube.</p>
+      <div class="bw-video-grid">
+        <article class="bw-episode" id="severe-weather">
+          <span class="bw-episode-type">Severe Weather Update</span>
+          <iframe class="bw-episode-frame" src="https://www.youtube-nocookie.com/embed/ueEpjO1gbHg" title="Severe Weather Update — Tornado Watch 731" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <h3>Tornado Watch 731 &mdash; OK, KS &amp; TX</h3>
+          <p><time datetime="2026-12-22">December 22, 2026</time> &bull; 44 seconds</p>
+          <a class="bw-series-link" href="https://www.youtube.com/watch?v=ueEpjO1gbHg"><i class="fab fa-youtube" aria-hidden="true"></i> Watch on YouTube</a>
+        </article>
+        <article class="bw-episode" id="blitz30">
+          <span class="bw-episode-type">Blitz:30</span>
+          <a class="bw-episode-thumb" href="https://www.youtube.com/shorts/njnACx2cS0o" aria-label="Watch Blitz:30 Severe Weather Update on YouTube">
+            <img src="https://i.ytimg.com/vi/njnACx2cS0o/maxresdefault.jpg" width="1280" height="720" loading="lazy" alt="Blitz:30 Severe Weather Update thumbnail">
+            <span class="bw-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+          </a>
+          <h3>Blitz:30 &mdash; Severe Weather Update</h3>
+          <p><time datetime="2026-12-22">December 22, 2026</time> &bull; 29 seconds</p>
+          <a class="bw-series-link" href="https://www.youtube.com/shorts/njnACx2cS0o"><i class="fab fa-youtube" aria-hidden="true"></i> Watch Short</a>
+        </article>
       </div>
+      <h3>Explore the series</h3>
+      <nav class="bw-series-grid" aria-label="BlitzWeather series">
+        <a class="bw-series-link" href="https://www.youtube.com/@blitzwaresolutions/search?query=Breaking%20Weather"><i class="fas fa-bolt" aria-hidden="true"></i> Breaking Weather</a>
+        <a class="bw-series-link" href="#severe-weather"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Severe Weather</a>
+        <a class="bw-series-link" href="https://www.youtube.com/@blitzwaresolutions/search?query=Forecast"><i class="fas fa-cloud-sun" aria-hidden="true"></i> Regional Forecast</a>
+        <a class="bw-series-link" href="https://www.youtube.com/@blitzwaresolutions/search?query=Storm%20Tracking"><i class="fas fa-wind" aria-hidden="true"></i> Storm Tracking</a>
+        <a class="bw-series-link" href="https://www.youtube.com/@blitzwaresolutions/search?query=Storm%20Aftermath"><i class="fas fa-cloud-showers-heavy" aria-hidden="true"></i> Storm Aftermath</a>
+        <a class="bw-series-link" href="#blitz30"><i class="fas fa-stopwatch" aria-hidden="true"></i> Blitz:30</a>
+      </nav>
+      <div class="bw-actions"><a href="https://www.youtube.com/@blitzwaresolutions/videos">All channel videos</a><a href="#blitzweather-ai">Explore BlitzWeather AI</a></div>
     </section>
-    <nav class="bw-coverage-nav" aria-label="BlitzWeather coverage">
-      <a href="#breaking-weather">Breaking Weather</a>
-      <a href="#severe-weather">Severe Weather Updates</a>
-      <a href="#regional-forecast">Regional Forecast</a>
-      <a href="#storm-tracking">Storm Tracking</a>
-      <a href="#storm-aftermath">Storm Aftermath</a>
-      <a href="#blitz30">Blitz:30</a>
-      <a href="#blitzweather-ai">BlitzWeather AI</a>
-    </nav>
-    <h2 class="bw-section-title" id="coverage-heading">Weather coverage</h2>
-    <div class="bw-desk-grid" aria-labelledby="coverage-heading">
-      <section class="bw-card bw-breaking" id="breaking-weather">
-        <h3><i class="fas fa-bolt" aria-hidden="true"></i>Breaking Weather</h3>
-        <p>Urgent, verified weather developments and public safety information.</p>
-        <a class="bw-series-link" href="https://www.youtube.com/@blitzwaresolutions/search?query=Breaking%20Weather"><i class="fab fa-youtube" aria-hidden="true"></i>Find episodes on our channel</a>
-      </section>
-      <section class="bw-card bw-severe" id="severe-weather">
-        <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Severe Weather Updates</h3>
-        <p>Official watches and warnings, severe weather risks and preparedness information.</p>
-        <a class="bw-series-link" href="https://www.youtube.com/@blitzwaresolutions/search?query=Severe%20Weather"><i class="fab fa-youtube" aria-hidden="true"></i>Find episodes on our channel</a>
-      </section>
-      <section class="bw-card" id="regional-forecast">
-        <h3><i class="fas fa-cloud-sun" aria-hidden="true"></i>Home Desk / Regional Forecast</h3>
-        <p>Regional outlooks and forecast updates across the four-state coverage area.</p>
-        <a class="bw-series-link" href="https://www.youtube.com/@blitzwaresolutions/search?query=BlitzWeather"><i class="fab fa-youtube" aria-hidden="true"></i>Find episodes on our channel</a>
-      </section>
-      <section class="bw-card" id="storm-tracking">
-        <h3><i class="fas fa-wind" aria-hidden="true"></i>Storm Tracking</h3>
-        <p>Radar-supported reporting on developing storm systems, with observation and forecast times identified.</p>
-      </section>
-      <section class="bw-card" id="storm-aftermath">
-        <h3><i class="fas fa-cloud-showers-heavy" aria-hidden="true"></i>Storm Aftermath</h3>
-        <p>Verified storm impacts, official damage assessments and recovery developments.</p>
-      </section>
-      <section class="bw-card" id="blitz30">
-        <h3><i class="fas fa-stopwatch" aria-hidden="true"></i>Blitz:30</h3>
-        <p>Weather information in 30 seconds or less.</p>
-        <a class="bw-series-link" href="https://www.youtube.com/@blitzwaresolutions/shorts"><i class="fab fa-youtube" aria-hidden="true"></i>Browse Shorts</a>
-      </section>
-    </div>
     <section class="bw-card" aria-labelledby="weather-standards">
-      <h2 id="weather-standards">Editorial &amp; safety standards</h2>
-      <p>Reports distinguish observed conditions, official forecasts, model guidance and editorial interpretation. Weather information is attributed to verified sources with relevant issue and valid times. Missing or unverified information is not presented as fact.</p>
-      <p>For current official watches, warnings and safety instructions, use the <a href="https://www.weather.gov/">National Weather Service</a>, Wireless Emergency Alerts and local emergency management. Do not rely on recorded videos or this website as your sole warning source.</p>
+      <h2 id="weather-standards">Weather information &amp; safety</h2>
+      <p>BlitzWeather reports distinguish observations, official forecasts, model guidance and analysis. This website is not a live warning service. For current official alerts use the <a href="https://www.weather.gov/">National Weather Service</a>, Wireless Emergency Alerts and local emergency management.</p>
     </section>
     <h2 class="bw-section-title" id="blitzweather-ai">BlitzWeather AI &mdash; Research and development</h2>
+    <div class="bw-ai-grid">
     <section class="bw-card">
       <h2>Story</h2>
       <p>We build for the 0–15 minute window where every second matters. BlitzWeather is engineered to cut signal-to-alert time and surface the <em>right</em> cue when your brain is juggling a dozen others.</p>
@@ -282,6 +303,7 @@ footer a:hover { color:#66a3ff; }
       <h2>Download</h2>
       <p>Public download coming soon. No download is currently available on this page.</p>
     </section>
+    </div>
   </div>
 </main>
 
