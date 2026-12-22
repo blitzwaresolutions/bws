@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>BlitzWeather⚡️</title>
+<title>BlitzWeather | BlitzWare Solutions</title>
+<meta name="description" content="BlitzWeather by BlitzWare Solutions: regional weather news, severe weather updates, storm tracking, short video briefings and AI weather research.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BlitzWeather | BlitzWare Solutions">
+<meta property="og:description" content="Regional forecasts, severe weather reporting, storm tracking and weather video briefings.">
+<meta property="og:url" content="https://blitzwaresolutions.github.io/bws/blitzweather.html">
+<link rel="canonical" href="https://blitzwaresolutions.github.io/bws/blitzweather.html">
 
 <!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -118,12 +124,37 @@ footer { text-align:center; padding:20px 10px 26px; background:#000; color:#fff;
 footer a { color:#9ecbff; text-decoration:none; }
 footer a:hover { color:#66a3ff; }
 
+
+/* Public weather coverage: matches the existing CyberWatch card approach. */
+.bw-wrap { max-width:1100px; padding:32px 16px 64px; }
+.bw-hero-title { font-size:clamp(1.7rem,4vw,2.7rem); line-height:1.2; }
+.bw-section-title { margin:30px 0 12px; font-size:1.5rem; }
+.bw-desk-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:14px; text-align:left; }
+.bw-desk-grid .bw-card { margin:0; background:#10141c; border-color:#384354; }
+.bw-desk-grid .bw-card p { margin:8px 0 0; }
+.bw-desk-grid .bw-breaking { border-color:#d85a5a; }
+.bw-breaking h3 { color:#ff9292; }
+.bw-severe { border-color:#e5b953 !important; }
+.bw-severe h3 { color:#ffdb86; }
+.bw-card h3 { margin:0 0 8px; font-size:1.15rem; }
+.bw-coverage-nav,.bw-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:16px 0 0; }
+.bw-coverage-nav a,.bw-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 14px; background:#101720; color:#dfe9ff; border:1px solid #52617a; border-radius:8px; text-decoration:none; }
+.bw-coverage-nav a:hover,.bw-actions a:hover { border-color:#9ecbff; background:#1d2938; }
+#blitzweather a:focus-visible { outline:3px solid #9ecbff; outline-offset:3px; }
+.bw-card[id] { scroll-margin-top:16px; }
+.bw-note { color:#d7e1ef; font-size:.95rem; }
+.bw-skip { position:absolute; left:12px; top:-100px; background:#000; color:#fff; padding:12px; z-index:1100; }
+.bw-skip:focus { top:64px; }
+.bw-wrap .bw-card { overflow-wrap:anywhere; }
+@media(prefers-reduced-motion:reduce) { #blitzweather video.bg-video { display:none; } #blitzweather::after { background:#000; } }
+
 </style>
 <link rel="stylesheet" href="css/bws-footer.css">
 <link rel="stylesheet" href="css/bws-nav.css">
 <script defer src="js/bws-nav.js"></script>
 </head>
 <body id="blitzweather">
+<a class="bw-skip" href="#main">Skip to content</a>
 
 <!-- Background Video -->
 <video class="bg-video" autoplay muted loop playsinline poster="img/logo.png">
@@ -133,19 +164,73 @@ footer a:hover { color:#66a3ff; }
 
 <!-- Header / Hamburger -->
 <header class="header">
-  <details class="bws-global-menu"><summary aria-label="Menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></summary><nav class="bws-global-links" aria-label="BlitzWare Solutions navigation"><a href="https://blitzwaresolutions.github.io/bws/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="https://blitzwaresolutions.github.io/bws/blitzthreat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>BlitzThreat EEM</a><a href="https://blitzwaresolutions.github.io/CyberWatch/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12v9M8 16l4-4 4 4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8"/><circle cx="12" cy="11" r="1"/></svg>CyberWatch</a><a href="https://blitzwaresolutions.github.io/bws/merch.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M9 9V5a3 3 0 0 1 6 0v4"/></svg>Merch</a><a href="https://blitzwaresolutions.github.io/supportbws/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3h14v9a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 5h2a3 3 0 0 1 0 6h-2M2 21h20"/></svg>Support BWS</a><a href="https://blitzwaresolutions.github.io/bws/solutions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="m10 2-1 3-3 1-3 1 1 4-2 1 2 3 1 3 4 1 1 3h4l1-3 4-1 1-3 2-3-2-1 1-4-3-1-3-1-1-3z"/></svg>Solutions</a><a href="mailto:blitzwaresolutions@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>Email</a></nav></details>
+  <a class="back-button" href="index.html" aria-label="Home — BlitzWare Solutions"><i class="fas fa-home" aria-hidden="true"></i> Home</a>
+  <details class="bws-global-menu"><summary aria-label="Menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></summary><nav class="bws-global-links" aria-label="BlitzWare Solutions navigation"><a href="https://blitzwaresolutions.github.io/bws/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="https://blitzwaresolutions.github.io/bws/blitzthreat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>BlitzThreat EEM</a><a href="https://blitzwaresolutions.github.io/CyberWatch/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12v9M8 16l4-4 4 4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8"/><circle cx="12" cy="11" r="1"/></svg>CyberWatch</a><a href="https://blitzwaresolutions.github.io/bws/merch.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M9 9V5a3 3 0 0 1 6 0v4"/></svg>Merch</a><a href="https://blitzwaresolutions.github.io/supportbws/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3h14v9a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 5h2a3 3 0 0 1 0 6h-2M2 21h20"/></svg>Support BlitzWare Solutions</a><a href="https://blitzwaresolutions.github.io/bws/solutions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="m10 2-1 3-3 1-3 1 1 4-2 1 2 3 1 3 4 1 1 3h4l1-3 4-1 1-3 2-3-2-1 1-4-3-1-3-1-1-3z"/></svg>Solutions</a><a href="mailto:blitzwaresolutions@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>Email</a></nav></details>
 
   
 </header>
 
 <!-- Main Content -->
-<main class="content">
+<main class="content" id="main">
   <div class="bw-wrap">
     <div class="bw-card">
-      <div class="bw-hero-title">&copy; BlitzWeather by BlitzWare Solutions</div>
-      <p class="bw-subtitle">Faster warnings. Fewer “no one saw it coming” moments. Born from real disasters, tuned for real people.</p>
+      <h1 class="bw-hero-title">BlitzWeather by BlitzWare Solutions</h1>
+      <p class="bw-subtitle">Weather awareness. Severe weather reporting. AI research for faster warnings.</p>
     </div>
 
+
+    <section class="bw-card" id="weather-media" aria-labelledby="media-heading">
+      <h2 id="media-heading">Weather news &amp; video briefings</h2>
+      <p>Regional weather coverage, severe weather updates and short video briefings from BlitzWare Solutions. Follow the existing YouTube channel for published videos.</p>
+      <p><strong>Regional pilot:</strong> Northeast Oklahoma, Southwest Missouri, Southeast Kansas and Northwest Arkansas.</p>
+      <div class="bw-actions">
+        <a href="https://www.youtube.com/@blitzwaresolutions">Watch &amp; subscribe on YouTube</a>
+        <a href="https://blitzwaresolutions.github.io/supportbws/">Support BlitzWare Solutions</a>
+      </div>
+      <p class="bw-note">Additional social links and video archives will be added as they are verified. This page is not a live weather feed or an emergency alert service.</p>
+    </section>
+    <nav class="bw-coverage-nav" aria-label="BlitzWeather coverage">
+      <a href="#breaking-weather">Breaking Weather</a>
+      <a href="#severe-weather">Severe Weather Updates</a>
+      <a href="#regional-forecast">Regional Forecast</a>
+      <a href="#storm-tracking">Storm Tracking</a>
+      <a href="#storm-aftermath">Storm Aftermath</a>
+      <a href="#blitz30">Blitz:30</a>
+      <a href="#blitzweather-ai">BlitzWeather AI</a>
+    </nav>
+    <h2 class="bw-section-title" id="coverage-heading">Weather coverage</h2>
+    <div class="bw-desk-grid" aria-labelledby="coverage-heading">
+      <section class="bw-card bw-breaking" id="breaking-weather">
+        <h3>Breaking Weather</h3>
+        <p>Urgent, verified weather developments and public safety information.</p>
+      </section>
+      <section class="bw-card bw-severe" id="severe-weather">
+        <h3>Severe Weather Updates</h3>
+        <p>Official watches and warnings, severe weather risks and preparedness information.</p>
+      </section>
+      <section class="bw-card" id="regional-forecast">
+        <h3>Regional Forecast</h3>
+        <p>Regional outlooks and forecast updates across the four-state coverage area.</p>
+      </section>
+      <section class="bw-card" id="storm-tracking">
+        <h3>Storm Tracking</h3>
+        <p>Radar-supported reporting on developing storm systems, with observation and forecast times identified.</p>
+      </section>
+      <section class="bw-card" id="storm-aftermath">
+        <h3>Storm Aftermath</h3>
+        <p>Verified storm impacts, official damage assessments and recovery developments.</p>
+      </section>
+      <section class="bw-card" id="blitz30">
+        <h3>Blitz:30</h3>
+        <p>Weather information in 30 seconds or less.</p>
+      </section>
+    </div>
+    <section class="bw-card" aria-labelledby="weather-standards">
+      <h2 id="weather-standards">Editorial &amp; safety standards</h2>
+      <p>Reports distinguish observed conditions, official forecasts, model guidance and editorial interpretation. Weather information is attributed to verified sources with relevant issue and valid times. Missing or unverified information is not presented as fact.</p>
+      <p>For current official watches, warnings and safety instructions, use the <a href="https://www.weather.gov/">National Weather Service</a>, Wireless Emergency Alerts and local emergency management. Do not rely on recorded videos or this website as your sole warning source.</p>
+    </section>
+    <h2 class="bw-section-title" id="blitzweather-ai">BlitzWeather AI &mdash; Research and development</h2>
     <section class="bw-card">
       <h2>Story</h2>
       <p>We build for the 0–15 minute window where every second matters. BlitzWeather is engineered to cut signal-to-alert time and surface the <em>right</em> cue when your brain is juggling a dozen others.</p>
@@ -154,15 +239,15 @@ footer a:hover { color:#66a3ff; }
     <section class="bw-card">
       <h2>Details</h2>
       <ul>
-        <li>Live radar + NWS alert overlays for fast visual reads.</li>
+        <li>Project design: live radar + NWS alert overlays for fast visual reads.</li>
         <li>Edge AI nowcast (0–15 min) in active development.</li>
-        <li>No ads. No tracking. Mission > metrics.</li>
+        <li>Project goal: no ads or tracking. Mission &gt; metrics.</li>
       </ul>
     </section>
 
     <section class="bw-card">
       <h2>Download</h2>
-      <p>Run the MVP now or grab the latest build when it drops.<br>Coming Soon...</p>
+      <p>Public download coming soon. No download is currently available on this page.</p>
     </section>
   </div>
 </main>
@@ -171,7 +256,7 @@ footer a:hover { color:#66a3ff; }
 <p class="bws-data-credit">BlitzWeather by BlitzWare Solutions</p>
 <footer class="bws-footer">
   <p><a href="mailto:blitzwaresolutions@gmail.com">Email Us</a></p>
-  <p class="tagline">Connecting you to the future since 2003.</p>
+  <p class="tagline">Connecting You To The Future.</p>
   <p class="copy">&copy; 2026 <a href="https://blitzwaresolutions.github.io/bws/">BlitzWare Solutions</a>. All rights reserved.</p>
   <p class="legal"><a href="about.html">About</a> <span aria-hidden="true">|</span> <a href="privacy.html">Privacy Policy</a> <span aria-hidden="true">|</span> <a href="terms.html">Terms of Service</a> <span aria-hidden="true">|</span> <a href="faq.html">FAQ</a></p>
 </footer>
