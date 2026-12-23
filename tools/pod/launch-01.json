@@ -13,14 +13,19 @@
       "model": "Gildan 64000",
       "blueprint": 145,
       "url": "https://printify.com/app/products/145/gildan/unisex-softstyle-t-shirt/",
-      "designReference": "img/merch/budget-basic.webp",
-      "artworkStatus": "existing concept; primary shield exact source and sleeve print compatibility require approval",
+      "designReference": null,
+      "artworkStatus": "Existing mockup contains additional branding; replacement Security Edition proof required",
       "targetPriceCents": null,
       "usProviderId": null,
       "variantIds": [],
       "landedCostCents": null,
       "approved": false,
-      "liveOrders": false
+      "liveOrders": false,
+      "edition": "security",
+      "productColor": "black",
+      "artwork": "BWS Logo (Gold)",
+      "artworkPlacement": "left chest",
+      "legacyConceptReference": "img/merch/budget-basic.webp"
     },
     {
       "id": "hoodie",
@@ -30,13 +35,17 @@
       "blueprint": 439,
       "url": "https://printify.com/app/products/439/lane-seven/three-panel-fleece-hoodie/",
       "designReference": null,
-      "artworkStatus": "pending",
+      "artworkStatus": "Exact approved logo and supplier mockup pending",
       "targetPriceCents": 4995,
       "usProviderId": null,
       "variantIds": [],
       "landedCostCents": null,
       "approved": false,
-      "liveOrders": false
+      "liveOrders": false,
+      "edition": "security",
+      "productColor": "black",
+      "artwork": "BWS Logo (Gold)",
+      "artworkPlacement": "left chest"
     },
     {
       "id": "coffee-mug",
@@ -46,13 +55,17 @@
       "blueprint": 628,
       "url": "https://printify.com/app/products/628/orca-coatings/black-coffee-mug-11oz",
       "designReference": null,
-      "artworkStatus": "pending",
+      "artworkStatus": "Exact approved logo and supplier mockup pending",
       "targetPriceCents": 1695,
       "usProviderId": null,
       "variantIds": [],
       "landedCostCents": null,
       "approved": false,
-      "liveOrders": false
+      "liveOrders": false,
+      "edition": "security",
+      "productColor": "black",
+      "artwork": "BWS Logo (Gold)",
+      "artworkPlacement": "primary display surface"
     }
   ],
   "phase2": {
@@ -60,5 +73,7 @@
     "supplier": "Liberty Beans Coffee",
     "status": "negotiations pending",
     "approved": false
-  }
+  },
+  "defaultEdition": "security",
+  "designStandard": "tools/pod/merch-design-standard.md"
 }

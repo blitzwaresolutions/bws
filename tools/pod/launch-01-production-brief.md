@@ -1,9 +1,9 @@
 # BlitzWare Solutions merchandise — Launch 01
 Date: December 23, 2026. Three products only for initial launch. No live sales, paid orders, or new public product activation authorized.
 ## Product gates
-- Basic black tee: existing catalog mockup is a design reference, not a supplier-approved proof. Primary BlitzWare Solutions padlock-and-circuit shield on left chest, blank back for basic version. Original sleeve markings require provider verification; do not advertise unsupported print placements. No substitute tactical shield.
-- Black pullover hoodie: same primary shield, left chest. Rear and sleeves require separate approval and cost verification; proposed initial proof front only.
-- Black ceramic coffee mug: primary shield, 11 oz first; 15 oz only after exact variant is verified. Keep existing catalog targets as internal planning values, not advertised prices.
+- Basic black tee: Tier 1 Security Edition, exact BWS Logo (Gold) on left chest, plain black garment, blank back and sleeves. Existing mockups are legacy concepts, not supplier-approved proofs. Replace with a verified plain-black blank and exact uploaded logo before advertising.
+- Black pullover hoodie: Tier 1 Security Edition, exact BWS Logo (Gold) on left chest; blank back and sleeves.
+- Black ceramic coffee mug: Tier 1 Security Edition, exact BWS Logo (Gold), 11 oz first; 15 oz only after exact variant is verified. Keep existing catalog targets as internal planning values, not advertised prices.
 - US-based fulfillment provider required for each; verify actual provider, black variant sizes, print area, cost, shipping, order approval and tracking. Confirm 40% gross-margin target using verified costs, with fees and shipping allocation explicit. Order a proof only after user authorization.
 - Liberty Beans Coffee: phase 2; supplier discussions in progress. Do not imply partnership or coffee availability before agreement.
 ## Commercial draft — 12 seconds, 1920x1080
