@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-23",
+  "phase": "launch-01",
+  "mode": "research-and-artwork-approval",
+  "productionEnabled": false,
+  "publicAdStatus": "coming soon",
+  "supplierPolicy": "US fulfillment only; verify actual provider and ship-from location, no automatic routing until verified",
+  "items": [
+    {
+      "id": "budget-basic",
+      "name": "Basic T-shirt",
+      "supplier": "Printify",
+      "model": "Gildan 64000",
+      "blueprint": 145,
+      "url": "https://printify.com/app/products/145/gildan/unisex-softstyle-t-shirt/",
+      "designReference": "img/merch/budget-basic.webp",
+      "artworkStatus": "existing concept; primary shield exact source and sleeve print compatibility require approval",
+      "targetPriceCents": null,
+      "usProviderId": null,
+      "variantIds": [],
+      "landedCostCents": null,
+      "approved": false,
+      "liveOrders": false
+    },
+    {
+      "id": "hoodie",
+      "name": "Pullover hoodie",
+      "supplier": "Printify",
+      "model": "Lane Seven LS14001",
+      "blueprint": 439,
+      "url": "https://printify.com/app/products/439/lane-seven/three-panel-fleece-hoodie/",
+      "designReference": null,
+      "artworkStatus": "pending",
+      "targetPriceCents": 4995,
+      "usProviderId": null,
+      "variantIds": [],
+      "landedCostCents": null,
+      "approved": false,
+      "liveOrders": false
+    },
+    {
+      "id": "coffee-mug",
+      "name": "Black coffee mug",
+      "supplier": "Printify",
+      "model": "ORCA Coatings 11 oz",
+      "blueprint": 628,
+      "url": "https://printify.com/app/products/628/orca-coatings/black-coffee-mug-11oz",
+      "designReference": null,
+      "artworkStatus": "pending",
+      "targetPriceCents": 1695,
+      "usProviderId": null,
+      "variantIds": [],
+      "landedCostCents": null,
+      "approved": false,
+      "liveOrders": false
+    }
+  ],
+  "phase2": {
+    "name": "Branded coffee",
+    "supplier": "Liberty Beans Coffee",
+    "status": "negotiations pending",
+    "approved": false
+  }
+}
