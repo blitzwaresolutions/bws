@@ -1,0 +1,72 @@
+name: Fourthwall read-only preflight
+on:
+  push:
+    branches:
+      - 'merch/fourthwall-readonly-20261223'
+    paths:
+      - '.github/workflows/fourthwall-readonly.yml'
+permissions: {}
+concurrency:
+  group: fourthwall-readonly-preflight
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify shop and catalog (GET only)
+        env:
+          FW_USERNAME: ${{ secrets.FOURTHWALL_API_USERNAME }}
+          FW_PASSWORD: ${{ secrets.FOURTHWALL_API_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, sys, urllib.request, urllib.error
+          from urllib.parse import urlsplit
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          def fail(message):
+              print(message)
+              sys.exit(1)
+
+          username = os.environ.get("FW_USERNAME", "")
+          password = os.environ.get("FW_PASSWORD", "")
+          if not username or not password:
+              fail("FAIL: required API secrets unavailable")
+          credential = base64.b64encode((username + ":" + password).encode("utf-8")).decode("ascii")
+          opener = urllib.request.build_opener(NoRedirect())
+          base = "https://api.fourthwall.com/open-api/v1.0"
+          def get(path):
+              request = urllib.request.Request(base + path, headers={"Authorization": "Basic " + credential, "Accept": "application/json"}, method="GET")
+              try:
+                  with opener.open(request, timeout=20) as response:
+                      data = response.read(2_000_001)
+                      if len(data) > 2_000_000:
+                          fail("FAIL: response too large")
+                      return json.loads(data)
+              except urllib.error.HTTPError as error:
+                  fail("FAIL: API HTTP " + str(error.code))
+              except Exception:
+                  fail("FAIL: API connection or response validation error")
+
+          shop = get("/shops/current")
+          expected = "blitzware-solutions-shop.fourthwall.com"
+          def hostname(value):
+              if not isinstance(value, str):
+                  return ""
+              return urlsplit(value if "://" in value else "https://" + value).hostname or ""
+          if expected not in [hostname(shop.get("domain")), hostname(shop.get("publicDomain"))]:
+              fail("FAIL: authenticated shop domain mismatch")
+          if shop.get("status") not in ("PASSWORD_PROTECTED", "COMING_SOON"):
+              fail("FAIL: shop not in protected staging state")
+          print("PASS: authenticated shop identity and protected staging state")
+          catalog = get("/products?page=0&size=20")
+          if not isinstance(catalog, dict) or not isinstance(catalog.get("results"), list):
+              fail("FAIL: unexpected catalog response")
+          if any(not isinstance(p, dict) or p.get("access", {}).get("type") not in ("PRIVATE", "HIDDEN", "ARCHIVED") for p in catalog["results"]):
+              fail("FAIL: public or unrecognized product visibility on first catalog page")
+          print("PASS: catalog read; first page contains no public listings")
+          print("PASS: no write requests or customer records accessed")
+          PY
