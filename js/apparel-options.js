@@ -5,7 +5,7 @@ document.querySelectorAll(".product-options").forEach(group=>{
  button.disabled=false;
  button.addEventListener("click",()=>{
   const ok=window.BWS_CART.add(group.dataset.product,size.value,Number(qty.value));
-  message.textContent=ok?"Added to cart.":"Unable to add. Limit 10 per size; check browser storage.";
+  message.textContent=ok?"Added to cart.":"Unable to add. Limit five total units per order; check browser storage.";
   window.BWS_CART.updateBadges();
  });
 });

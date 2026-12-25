@@ -10,8 +10,8 @@
    if(!catalog[line.id].concept){img.src="img/merch/"+line.id+".webp";img.alt=catalog[line.id].name;img.width=120;img.height=100;}else{img.hidden=true;}
    body.append(el("h3",null,catalog[line.id].name),el("p",null,"Variant: "+line.size+" · "+catalog[line.id].color),el("p",null,(catalog[line.id].concept?"$"+(catalog[line.id].targetPriceCents/100).toFixed(2):"Price pending")+(catalog[line.id].provisional?" · Supplier confirmation required":"")));
    qty.id="cart-qty-"+i;label.htmlFor=qty.id;
-   for(let n=1;n<=cart.max;n++){const opt=el("option",null,String(n));opt.value=String(n);qty.append(opt);}qty.value=String(line.qty);
-   qty.addEventListener("change",()=>{const ok=cart.change(line.id,line.size,Number(qty.value));render();status.textContent=ok?"Quantity updated.":"Unable to save changes.";document.getElementById(qty.id)?.focus();});
+   for(let n=1;n<=cart.max-cart.count()+line.qty;n++){const opt=el("option",null,String(n));opt.value=String(n);qty.append(opt);}qty.value=String(line.qty);
+   qty.addEventListener("change",()=>{const ok=cart.change(line.id,line.size,Number(qty.value));render();status.textContent=ok?"Quantity updated.":"Unable to save changes. Limit five total units per order.";document.getElementById(qty.id)?.focus();});
    remove.type="button";remove.setAttribute("aria-label","Remove "+catalog[line.id].name+" "+line.size);
    remove.addEventListener("click",()=>{const ok=cart.change(line.id,line.size,0);render();status.textContent=ok?"Item removed.":"Unable to save changes.";status.tabIndex=-1;status.focus();});
    controls.append(label,qty,remove);body.append(controls);row.append(catalog[line.id].concept?el("div",null,"Design pending"):img,body);root.append(row);
