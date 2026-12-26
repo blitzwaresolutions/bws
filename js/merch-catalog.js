@@ -1,7 +1,7 @@
 // Public catalog metadata; visible=false keeps artwork-pending products out of the storefront and test checkout.
 window.BWS_MERCH_CATALOG = Object.freeze({
   "tactical-shirt": {
-    "name": "Tactical T-Shirt",
+    "name": "Commander Edition — Tactical T-Shirt (Front & Back)",
     "sizes": [
       "XS",
       "S",
@@ -19,7 +19,7 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "category": "apparel"
   },
   "tactical-basic": {
-    "name": "Tactical T-Shirt — Basic",
+    "name": "Commander Edition — Tactical T-Shirt (Front Only)",
     "sizes": [
       "XS",
       "S",
@@ -37,7 +37,7 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "category": "apparel"
   },
   "polo-shirt": {
-    "name": "Polo Shirt",
+    "name": "Commander Edition — Polo Shirt (Front & Back)",
     "sizes": [
       "XS",
       "S",
@@ -55,7 +55,7 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "category": "apparel"
   },
   "polo-basic": {
-    "name": "Polo Shirt — Basic",
+    "name": "Commander Edition — Polo Shirt (Front Only)",
     "sizes": [
       "XS",
       "S",
@@ -73,7 +73,7 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "category": "apparel"
   },
   "budget-shirt": {
-    "name": "Budget T-Shirt",
+    "name": "Patriot Edition — T-Shirt (Front & Back)",
     "sizes": [
       "XS",
       "S",
@@ -93,7 +93,7 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "category": "apparel"
   },
   "budget-basic": {
-    "name": "Budget T-Shirt — Basic",
+    "name": "Patriot Edition — T-Shirt (Front & Sleeves)",
     "sizes": [
       "XS",
       "S",
@@ -113,7 +113,7 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "category": "apparel"
   },
   "standard-hat": {
-    "name": "Standard Hat",
+    "name": "Security Edition — Hat",
     "sizes": [
       "One size (adjustable)"
     ],
@@ -125,7 +125,7 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "category": "apparel"
   },
   "commander-hat": {
-    "name": "Commander Hat",
+    "name": "Commander Edition — Hat",
     "sizes": [
       "Size pending supplier confirmation"
     ],
