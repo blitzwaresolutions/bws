@@ -10,6 +10,6 @@ document.querySelectorAll(".product-options").forEach(group=>{
  syncCartLink();
  window.addEventListener("pageshow",syncCartLink);
  window.addEventListener("storage",syncCartLink);
- button.addEventListener("click",()=>{const ok=cart.add(id,size.value,Number(qty.value));message.textContent=ok?"Added to cart.":"Unable to add. Limit 10 per size; check browser storage.";syncCartLink();});
+ button.addEventListener("click",()=>{const ok=cart.add(id,size.value,Number(qty.value));message.textContent=ok?"Added to cart.":cart.count()+Number(qty.value)>cart.max?"Maximum five items per order. Reduce quantity or edit your cart.":"Unable to add. Check browser storage.";syncCartLink();});
  if(buy)buy.addEventListener("click",()=>{const n=Number(qty.value);if(cart.priceFor(id,size.value)===null||!Number.isInteger(n)||n<1||n>cart.max)return;const p=new URLSearchParams({product:id,size:size.value,qty:String(n)});location.href="checkout.html?"+p.toString();});
 });

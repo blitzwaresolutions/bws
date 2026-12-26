@@ -32,8 +32,10 @@
  const money = cart.money, priceFor=cart.priceFor;
  function updatePreviewPrice(){
    const lines=cartMode?cart.read():[{id:products.value,size:sizes.value,qty:Number(qty.value)}];
-   const valid=lines.length>0&&lines.every(l=>Number.isSafeInteger(l.qty)&&l.qty>=1&&l.qty<=10&&priceFor(l.id,l.size)!==null);
+   const priced=lines.length>0&&lines.every(l=>Number.isSafeInteger(l.qty)&&l.qty>=1&&priceFor(l.id,l.size)!==null);
    const units=lines.reduce((sum,l)=>sum+(Number.isSafeInteger(l.qty)&&l.qty>0?l.qty:0),0);
+   const withinLimit=units<=cart.max&&lines.every(l=>l.qty<=cart.max);
+   const valid=priced&&withinLimit;
    const subtotal=valid?lines.reduce((sum,l)=>sum+priceFor(l.id,l.size)*l.qty,0):null;
    const unit=valid?(lines.length===1?money(priceFor(lines[0].id,lines[0].size)):"Multiple items"):"Not verified";
    $("summary-unit").textContent=unit;
@@ -42,13 +44,13 @@
    $("summary-shipping").textContent=valid?"Included (eligible US destinations)":"Pending";
    $("summary-tax").textContent="Not calculated";
    $("summary-total").textContent=valid?money(subtotal):"Not available";
-   $("summary-status").textContent=valid?"Test estimate before sales tax. No payment will be processed.":"Pricing is not verified for this selection. Payment selection disabled.";
+   $("summary-status").textContent=valid?"Test estimate before sales tax. No payment will be processed.":!withinLimit?"Maximum five items per order. Reduce quantity before checkout.":"Pricing is not verified for this selection. Payment selection disabled.";
    radios.forEach(r=>{r.disabled=!valid;if(!valid)r.checked=false;});
    return valid;
  }
  function selectMethod(method) {
    if (!methods.has(method)) return;
-   if(!updatePreviewPrice()){result.textContent="Pricing is not verified. No payment simulation performed.";return;}
+   if(!updatePreviewPrice()){result.textContent="Order quantity or pricing is invalid. No payment simulation performed.";return;}
    if(!cartMode&&(!catalog[products.value]?.visible||!sizes.value)){result.textContent="Select an available product first.";return;}
    if(cartMode&&!renderCart().length){result.textContent="Cart is empty. No payment simulation performed.";return;}
    radios.forEach(r=>{r.checked=r.dataset.method===method;});
@@ -61,7 +63,7 @@
  if ([...products.options].some(o => o.value === params.get("product"))) products.value = params.get("product");
  updateSizes();
  if ([...sizes.options].some(o => o.value === params.get("size"))) sizes.value = params.get("size");
- const requestedQty=params.get("qty");if(!cartMode&&[...qty.options].some(o=>o.value===requestedQty))qty.value=requestedQty;
+ const requestedQty=params.get("qty");if(!cartMode&&requestedQty!==null){if([...qty.options].some(o=>o.value===requestedQty))qty.value=requestedQty;else{qty.value="";result.textContent="Invalid quantity. Select one to five items.";}}
  updatePreviewPrice();
  
  let selected = methods.has(params.get("method")) ? params.get("method") : null;
