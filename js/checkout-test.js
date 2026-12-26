@@ -14,7 +14,7 @@
   const lines=cart.read(),root=$("order-items");root.replaceChildren();
   if(!lines.length){const p=document.createElement("p");p.textContent="Cart is empty. Add products before checkout.";root.append(p);}
   else lines.forEach(line=>{const p=document.createElement("p");p.textContent=line.qty+" × "+catalog[line.id].name+" ("+line.size+")";root.append(p);});
-  radios.forEach(r=>{r.disabled=!lines.length;if(!lines.length)r.checked=false;});
+  
   return lines;
  }
  function updateSizes() {
@@ -29,16 +29,27 @@
    sizes.replaceChildren(...options.map(v => { const option = document.createElement("option"); option.value = v; option.textContent = v; return option; }));
    if (options.includes(previous)) sizes.value = previous;
  }
- function updatePreviewPrice() {
-   const price = catalog[products.value]?.testPriceBySize?.[sizes.value], n=Number(qty.value);
-   const node=$("selection-price");
-   if (!node) return;
-   node.textContent = Number.isSafeInteger(price)&&Number.isSafeInteger(n)&&n>=1&&n<=10
-     ? "Simulated merchandise subtotal: $"+(price*n/100).toFixed(2)+" USD · Standard US shipping included · Tax pending · No payment."
-     : "Price, tax and shipping: pending.";
+ const money = cents => "$"+(cents/100).toFixed(2)+" USD";
+ function priceFor(id,size){const item=catalog[id],p=item?.testPriceBySize?.[size];return item?.visible===true&&item.sizes.includes(size)&&Number.isSafeInteger(p)&&p>0?p:null;}
+ function updatePreviewPrice(){
+   const lines=cartMode?cart.read():[{id:products.value,size:sizes.value,qty:Number(qty.value)}];
+   const valid=lines.length>0&&lines.every(l=>Number.isSafeInteger(l.qty)&&l.qty>=1&&l.qty<=10&&priceFor(l.id,l.size)!==null);
+   const units=lines.reduce((sum,l)=>sum+(Number.isSafeInteger(l.qty)&&l.qty>0?l.qty:0),0);
+   const subtotal=valid?lines.reduce((sum,l)=>sum+priceFor(l.id,l.size)*l.qty,0):null;
+   const unit=valid?(lines.length===1?money(priceFor(lines[0].id,lines[0].size)):"Multiple items"):"Not verified";
+   $("summary-unit").textContent=unit;
+   $("summary-qty").textContent=units?String(units):"—";
+   $("summary-subtotal").textContent=valid?money(subtotal):"Not available";
+   $("summary-shipping").textContent=valid?"Included (eligible US destinations)":"Pending";
+   $("summary-tax").textContent="Not calculated";
+   $("summary-total").textContent=valid?money(subtotal):"Not available";
+   $("summary-status").textContent=valid?"Test estimate before sales tax. No payment will be processed.":"Pricing is not verified for this selection. Payment selection disabled.";
+   radios.forEach(r=>{r.disabled=!valid;if(!valid)r.checked=false;});
+   return valid;
  }
  function selectMethod(method) {
    if (!methods.has(method)) return;
+   if(!updatePreviewPrice()){result.textContent="Pricing is not verified. No payment simulation performed.";return;}
    if(!cartMode&&(!catalog[products.value]?.visible||!sizes.value)){result.textContent="Select an available product first.";return;}
    if(cartMode&&!renderCart().length){result.textContent="Cart is empty. No payment simulation performed.";return;}
    radios.forEach(r=>{r.checked=r.dataset.method===method;});
@@ -46,13 +57,13 @@
    result.textContent = "SIMULATED — "+methods.get(method)+" selected for "+label+". No payment processed, no order placed. Merchant integration pending.";
    // Preserve keyboard focus on the native radio group.
  }
- if(cartMode){$("cart-order").hidden=false;$("single-order").hidden=true;renderCart();window.addEventListener("storage",()=>{renderCart();result.textContent="Cart changed. Select a test payment method again.";});window.addEventListener("pageshow",renderCart);}
+ if(cartMode){$("cart-order").hidden=false;$("single-order").hidden=true;renderCart();window.addEventListener("storage",()=>{renderCart();updatePreviewPrice();result.textContent="Cart changed. Select a test payment method again.";});window.addEventListener("pageshow",()=>{renderCart();updatePreviewPrice();});}
  if (params.has("product") && ![...products.options].some(o => o.value === params.get("product"))) { result.textContent="This product is not currently listed. Return to Apparel to select an available preview."; radios.forEach(r=>{r.disabled=true;r.checked=false;}); return; }
  if ([...products.options].some(o => o.value === params.get("product"))) products.value = params.get("product");
  updateSizes();
  if ([...sizes.options].some(o => o.value === params.get("size"))) sizes.value = params.get("size");
  updatePreviewPrice();
- if(!cartMode)radios.forEach(r=>{r.disabled=!products.options.length;});
+ 
  let selected = methods.has(params.get("method")) ? params.get("method") : null;
  if (selected) selectMethod(selected);
  products.addEventListener("change", () => { updateSizes(); updatePreviewPrice(); if (selected) selectMethod(selected); });
