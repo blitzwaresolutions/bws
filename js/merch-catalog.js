@@ -1,5 +1,40 @@
 // Public catalog metadata; visible=false keeps artwork-pending products out of the storefront and test checkout.
 window.BWS_MERCH_CATALOG = Object.freeze({
+  "security-tee": {
+    "name": "Security Edition — Black T-Shirt",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL"
+    ],
+    "source": null,
+    "color": "Black",
+    "supplierConfirmed": false,
+    "provisional": true,
+    "visible": false,
+    "category": "apparel",
+    "concept": false,
+    "customizationOptions": [
+      {
+        "name": "Tactical sleeve artwork",
+        "enabled": false
+      },
+      {
+        "name": "Large back shield",
+        "enabled": false
+      },
+      {
+        "name": "Commander gold accents",
+        "enabled": false
+      }
+    ]
+  },
   "tactical-shirt": {
     "name": "Commander Edition — Tactical T-Shirt (Front & Back)",
     "sizes": [

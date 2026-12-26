@@ -465,12 +465,24 @@
       "id": "cyberwatch-mug",
       "supplier": "printify",
       "search": "Black Coffee Mug",
-      "blueprintHint": 628,
+      "blueprintHint": 479,
       "estimateCents": null,
       "estimateBasis": null,
-      "requirements": "Separate approved silver-shield artwork; 15 oz unresolved.",
+      "requirements": "Black ceramic gold security shield Critical Infrastructure artwork; 11 oz and 15 oz verified. Introductory preview prices only; confirm full landed costs and launch acceptance.",
       "reference": "https://developers.printify.com/",
-      "targetPriceCents": 1995,
+      "targetPriceCents": 2399,
+      "approved": false
+    },
+    {
+      "id": "security-tee",
+      "supplier": "printify",
+      "search": "Gildan 64000",
+      "blueprintHint": 145,
+      "estimateCents": null,
+      "estimateBasis": null,
+      "requirements": "Black XS–5XL; one original front security shield, plain back and sleeves. Confirm artwork, mockup, domestic routing and full landed costs. Customization disabled until manufacturing verified.",
+      "reference": "https://developers.printify.com/",
+      "targetPriceCents": null,
       "approved": false
     }
   ]
