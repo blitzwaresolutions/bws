@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {validateCart,PREVIEW} from "./worker.mjs";
+const id=Object.keys(PREVIEW)[0], size=PREVIEW[id][0];
+const line=(qty)=>({id,size,qty});
+assert.equal(validateCart({items:[line(5)]},PREVIEW).totalUnits,5);
+assert.equal(validateCart({items:[line(3),line(3)]},PREVIEW).ok,false);
+assert.equal(validateCart({items:[line("1")]},PREVIEW).ok,false);
+assert.equal(validateCart({items:[{...line(1),price:1}]},PREVIEW).ok,false);
+assert.equal(validateCart({items:[{id:"__proto__",size,qty:1}]},PREVIEW).ok,false);
+assert.equal(validateCart({items:[]},PREVIEW).checkoutEnabled,false);
+console.log("6 smoke assertions passed");

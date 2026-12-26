@@ -1,0 +1,16 @@
+{
+  "name": "merch-api-staging",
+  "mode": "simulation",
+  "sourceCommit": "3da07b61e1cb1dff1891a6898256fe13463ba6d3",
+  "catalogBlob": "acf7c076ed0bb63c56c65d0818ba3da921cb08fe",
+  "upload": [
+    "worker.mjs"
+  ],
+  "checkoutEnabled": false,
+  "publicRoutes": false,
+  "previewUrls": false,
+  "autoDeploy": false,
+  "tests": {
+    "cartLogic": 28
+  }
+}
