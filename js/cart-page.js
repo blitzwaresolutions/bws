@@ -11,7 +11,7 @@
   lines.forEach((line,i)=>{
    const row=el("article","cart-item"),img=el("img"),body=el("div","cart-item-copy"),controls=el("div","cart-item-controls"),qty=el("select"),label=el("label",null,"Quantity"),remove=el("button","cart-secondary","Remove");
    if(catalog[line.id].image||!catalog[line.id].concept){img.src=catalog[line.id].image||"img/merch/"+line.id+".webp";img.alt=catalog[line.id].name;img.width=120;img.height=100;}else{img.hidden=true;}
-   body.append(el("h3",null,catalog[line.id].name),el("p",null,"Variant: "+line.size+" · "+catalog[line.id].color),el("p",null,cart.priceFor(line.id,line.size)===null?"Price pending":cart.money(cart.priceFor(line.id,line.size))+" each · "+cart.money(cart.priceFor(line.id,line.size)*line.qty)+" subtotal"));
+   body.append(el("h3",null,catalog[line.id].name),el("p",null,"Variant: "+line.size+" · "+catalog[line.id].color),el("p","cart-line-price",cart.priceFor(line.id,line.size)===null?"Price pending":cart.money(cart.priceFor(line.id,line.size))+" each · "+cart.money(cart.priceFor(line.id,line.size)*line.qty)+" subtotal"));
    qty.id="cart-qty-"+i;label.htmlFor=qty.id;
    for(let n=1;n<=cart.max;n++){const opt=el("option",null,String(n));opt.value=String(n);qty.append(opt);}qty.value=String(line.qty);
    qty.addEventListener("change",()=>{const ok=cart.change(line.id,line.size,Number(qty.value));render();status.textContent=ok?"Quantity updated.":"Unable to save changes.";document.getElementById(qty.id)?.focus();});
