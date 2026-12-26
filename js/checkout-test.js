@@ -19,6 +19,7 @@
  function updateSizes() {
    const previous = sizes.value;
    const item = catalog[products.value];
+   if(!item){sizes.replaceChildren();return;}
    const options = item.sizes;
    const guide = $("supplier-guide");
    guide.hidden = !item.source;
@@ -26,6 +27,14 @@
    $("variant-info").textContent = item.provisional ? "Exact product, variant, artwork and supplier not confirmed. Simulation only." : item.color + " · Supplier catalog sizing; exact variant availability and decoration pending.";
    sizes.replaceChildren(...options.map(v => { const option = document.createElement("option"); option.value = v; option.textContent = v; return option; }));
    if (options.includes(previous)) sizes.value = previous;
+ }
+ function updatePreviewPrice() {
+   const price = catalog[products.value]?.testPriceBySize?.[sizes.value], n=Number(qty.value);
+   const node=$("selection-price");
+   if (!node) return;
+   node.textContent = Number.isSafeInteger(price)&&Number.isSafeInteger(n)&&n>=1&&n<=10
+     ? "Simulated merchandise subtotal: $"+(price*n/100).toFixed(2)+" USD · Standard US shipping included · Tax pending · No payment."
+     : "Price, tax and shipping: pending.";
  }
  function selectMethod(method) {
    if (!methods.has(method)) return;
@@ -42,9 +51,10 @@
  if ([...products.options].some(o => o.value === params.get("product"))) products.value = params.get("product");
  updateSizes();
  if ([...sizes.options].some(o => o.value === params.get("size"))) sizes.value = params.get("size");
+ updatePreviewPrice();
  let selected = methods.has(params.get("method")) ? params.get("method") : null;
  if (selected) selectMethod(selected);
- products.addEventListener("change", () => { updateSizes(); if (selected) selectMethod(selected); });
- [sizes,qty].forEach(el => el.addEventListener("change", () => { if (selected) selectMethod(selected); }));
+ products.addEventListener("change", () => { updateSizes(); updatePreviewPrice(); if (selected) selectMethod(selected); });
+ [sizes,qty].forEach(el => el.addEventListener("change", () => { updatePreviewPrice(); if (selected) selectMethod(selected); }));
  document.querySelectorAll("[data-method]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); selected = a.dataset.method; selectMethod(selected); }));
 })();

@@ -599,18 +599,19 @@ window.BWS_MERCH_CATALOG = Object.freeze({
     "visible": false
   },
   "cyberwatch-mug": {
-    "name": "CyberWatch Critical Infrastructure Mug",
+    "name": "Critical Infrastructure Coffee Mug",
     "sizes": [
       "11 oz",
       "15 oz"
     ],
     "source": null,
-    "color": "CyberWatch silver shield concept",
+    "color": "Black / Gold — checkout simulation",
     "supplierConfirmed": false,
     "provisional": true,
-    "targetPriceCents": 1995,
+    "targetPriceCents": 2399,
+    "testPriceBySize": {"11 oz": 2399, "15 oz": 2999},
     "category": "cyberwatch",
     "concept": true,
-    "visible": false
+    "visible": true
   }
 });
