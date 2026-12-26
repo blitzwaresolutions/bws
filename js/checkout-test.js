@@ -13,7 +13,7 @@
  function renderCart(){
   const lines=cart.read(),root=$("order-items");root.replaceChildren();
   if(!lines.length){const p=document.createElement("p");p.textContent="Cart is empty. Add products before checkout.";root.append(p);}
-  else lines.forEach(line=>{const p=document.createElement("p");p.textContent=line.qty+" × "+catalog[line.id].name+" ("+line.size+")";root.append(p);});
+  else lines.forEach(line=>{const p=document.createElement("p");p.textContent=line.qty+" × "+catalog[line.id].name+" ("+line.size+")"+(cart.priceFor(line.id,line.size)===null?" — Price pending":" — "+cart.money(cart.priceFor(line.id,line.size)*line.qty));root.append(p);});
   
   return lines;
  }
@@ -29,8 +29,7 @@
    sizes.replaceChildren(...options.map(v => { const option = document.createElement("option"); option.value = v; option.textContent = v; return option; }));
    if (options.includes(previous)) sizes.value = previous;
  }
- const money = cents => "$"+(cents/100).toFixed(2)+" USD";
- function priceFor(id,size){const item=catalog[id],p=item?.testPriceBySize?.[size];return item?.visible===true&&item.sizes.includes(size)&&Number.isSafeInteger(p)&&p>0?p:null;}
+ const money = cart.money, priceFor=cart.priceFor;
  function updatePreviewPrice(){
    const lines=cartMode?cart.read():[{id:products.value,size:sizes.value,qty:Number(qty.value)}];
    const valid=lines.length>0&&lines.every(l=>Number.isSafeInteger(l.qty)&&l.qty>=1&&l.qty<=10&&priceFor(l.id,l.size)!==null);
@@ -62,6 +61,7 @@
  if ([...products.options].some(o => o.value === params.get("product"))) products.value = params.get("product");
  updateSizes();
  if ([...sizes.options].some(o => o.value === params.get("size"))) sizes.value = params.get("size");
+ const requestedQty=params.get("qty");if(!cartMode&&[...qty.options].some(o=>o.value===requestedQty))qty.value=requestedQty;
  updatePreviewPrice();
  
  let selected = methods.has(params.get("method")) ? params.get("method") : null;
