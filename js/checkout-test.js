@@ -46,6 +46,8 @@
    $("summary-total").textContent=valid?money(subtotal):"Not available";
    $("summary-status").textContent=valid?"Test estimate before sales tax. No payment will be processed.":!withinLimit?"Maximum five items per order. Reduce quantity before checkout.":"Pricing is not verified for this selection. Payment selection disabled.";
    radios.forEach(r=>{r.disabled=!valid;if(!valid)r.checked=false;});
+   const tester=$("sandbox-tester"),link=$("sandbox-link");
+   if(tester&&link){const mug=valid&&lines.every(l=>l.id==="cyberwatch-mug"&&["11 oz","15 oz"].includes(l.size));tester.hidden=!mug;if(mug){const counts=lines.reduce((a,l)=>{a[l.size]+=l.qty;return a;},{"11 oz":0,"15 oz":0});link.href="https://merch-sandbox-test.blitzwaresolutions-dff.workers.dev/?small="+counts["11 oz"]+"&large="+counts["15 oz"];}}
    return valid;
  }
  function selectMethod(method) {
