@@ -2,7 +2,7 @@
 (() => {
  const $ = id => document.getElementById(id);
  const products = $("product"), sizes = $("size"), qty = $("qty"), result = $("result");
- const methods = new Map([["paypal","PayPal"],["visa","Visa"],["mastercard","Mastercard"],["venmo","Venmo"],["cashapp","Cash App"],["amex","American Express"],["discover","Discover"],["applepay","Apple Pay"],["googlepay","Google Pay"],["link","Link"]]);
+ const methods = new Map([["paypal","PayPal"]]);
  const catalog = window.BWS_MERCH_CATALOG;
  const cart = window.BWS_CART;
  const radios = [...document.querySelectorAll('input[type="radio"][data-method]')];
@@ -45,7 +45,7 @@
    $("summary-tax").textContent="Not calculated";
    $("summary-total").textContent=valid?money(subtotal):"Not available";
    $("summary-status").textContent=valid?"Test estimate before sales tax. No payment will be processed.":!withinLimit?"Maximum five items per order. Reduce quantity before checkout.":"Pricing is not verified for this selection. Payment selection disabled.";
-   radios.forEach(r=>{r.disabled=!valid;if(!valid)r.checked=false;});
+   radios.forEach(r=>{r.disabled=!valid||!methods.has(r.dataset.method);if(r.disabled)r.checked=false;});
    const tester=$("sandbox-tester"),link=$("sandbox-link");
    if(tester&&link){const mug=valid&&lines.every(l=>l.id==="cyberwatch-mug"&&["11 oz","15 oz"].includes(l.size));tester.hidden=!mug;if(mug){const counts=lines.reduce((a,l)=>{a[l.size]+=l.qty;return a;},{"11 oz":0,"15 oz":0});link.href="https://merch-sandbox-test.blitzwaresolutions-dff.workers.dev/?small="+counts["11 oz"]+"&large="+counts["15 oz"];}}
    return valid;
@@ -57,7 +57,7 @@
    if(cartMode&&!renderCart().length){result.textContent="Cart is empty. No payment simulation performed.";return;}
    radios.forEach(r=>{r.checked=r.dataset.method===method;});
    const label = cartMode ? cart.count()+" cart item(s)" : qty.value+" × "+products.selectedOptions[0].textContent+" ("+sizes.value+")";
-   result.textContent = "SIMULATED — "+methods.get(method)+" selected for "+label+". No payment processed, no order placed. Merchant integration pending.";
+   result.textContent = "SIMULATED — "+methods.get(method)+" selected for "+label+". No payment processed, no order placed. Live checkout not enabled.";
    // Preserve keyboard focus on the native radio group.
  }
  if(cartMode){$("cart-order").hidden=false;$("single-order").hidden=true;renderCart();window.addEventListener("storage",()=>{renderCart();updatePreviewPrice();result.textContent="Cart changed. Select a test payment method again.";});window.addEventListener("pageshow",()=>{renderCart();updatePreviewPrice();});}
