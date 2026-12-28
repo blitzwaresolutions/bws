@@ -13,3 +13,6 @@
     }
   });
 })();
+
+// Permanent Education & Resources link, preserving existing menus.
+(()=>{for(const menu of document.querySelectorAll(".bws-global-links")){if(menu.querySelector('a[href$="/education.html"]')||menu.querySelector('a[href="education.html"]'))continue;const a=document.createElement("a");a.href="https://blitzwaresolutions.github.io/bws/education.html";a.textContent="Education & Resources";const merch=menu.querySelector('a[href$="/merch.html"]');if(merch)menu.insertBefore(a,merch);else menu.appendChild(a);}})();
