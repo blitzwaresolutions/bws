@@ -61,37 +61,30 @@
  products.addEventListener("change", () => { updateSizes(); updatePreviewPrice(); });
  [sizes,qty].forEach(el => el.addEventListener("change",updatePreviewPrice));
 
- // Official PayPal SDK renders eligible funding buttons; explicitly allowlist
- // the requested methods instead of maintaining custom payment controls.
- // Preview deliberately rejects every click before order creation or capture.
+ // Native Standard Checkout stack, matching PayPal's documented Venmo integration.
  const previewMessage = "PayPal preview only. No payment or order has been created.";
  const stop = () => { result.textContent = previewMessage; };
  async function renderPayPalPreview() {
-   if (!window.paypal || typeof window.paypal.Buttons !== "function") {
+   const sdk = window.paypal;
+   if (!sdk || typeof sdk.Buttons !== "function") {
      result.textContent = "PayPal preview could not load. Refresh to try again.";
      return;
    }
-   const sdk = window.paypal;
-   const funding = ["PAYPAL","VENMO","PAYLATER","CREDIT","CARD"];
-   let shown = 0;
-   for (const key of funding) {
-     if (!sdk.FUNDING?.[key]) continue;
-     const host = document.createElement("div");
-     const buttons = sdk.Buttons({
-       fundingSource: sdk.FUNDING[key],
-       style: { layout: "vertical", shape: "rect", height: 45 },
-       onClick(_data, actions) { stop(); return actions.reject(); },
-       createOrder() { stop(); return Promise.reject(new Error("Preview only")); },
-       onApprove() { stop(); return Promise.reject(new Error("Preview only")); },
-       onCancel: stop,
-       onError: stop
-     });
-     if (!buttons.isEligible()) continue;
-     $("paypal-button-container").append(host);
-     try { await buttons.render(host); shown++; }
-     catch { host.remove(); }
-   }
-   result.textContent = shown ? previewMessage : "No PayPal preview buttons are eligible in this browser.";
+   const buttons = sdk.Buttons({
+     style: { layout: "vertical", shape: "rect", color: "gold", label: "paypal" },
+     onClick(_data, actions) { stop(); return actions.reject(); },
+     createOrder() { stop(); return Promise.reject(new Error("Preview only")); },
+     onApprove() { stop(); return Promise.reject(new Error("Preview only")); },
+     onCancel: stop,
+     onError: stop
+   });
+   await buttons.render("#paypal-button-container");
+   result.textContent = previewMessage;
+   try {
+     if (sdk.FUNDING?.VENMO && !sdk.Buttons({fundingSource: sdk.FUNDING.VENMO}).isEligible()) {
+       result.textContent += " Venmo is enabled but not eligible in this PayPal sandbox session.";
+     }
+   } catch { /* Eligibility diagnostics must not block the native checkout preview. */ }
  }
  renderPayPalPreview().catch(() => { result.textContent = "PayPal preview could not load. Refresh to try again."; });
 })();
