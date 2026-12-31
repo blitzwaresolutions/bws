@@ -635,7 +635,7 @@ window.BWS_MERCH_CATALOG = Object.freeze({
   },
   "cyberwatch-mug": {
     "name": "Critical Infrastructure Coffee Mug",
-    "image": "img/merch/critical-infrastructure-mug.webp",
+    "image": null,
     "sizes": [
       "11 oz",
       "15 oz"
