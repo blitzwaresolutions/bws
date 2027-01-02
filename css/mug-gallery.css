@@ -1,0 +1,18 @@
+/* Size-specific drinkware galleries, scoped to the merchandise section. */
+#critical-infrastructure-mug .mug-edition{margin:1.6rem 0 2rem}
+#critical-infrastructure-mug .mug-edition>h3{font-size:1.3rem;margin:0 0 .65rem}
+#critical-infrastructure-mug .mug-size-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0}
+#critical-infrastructure-mug .mug-size-card{min-width:0}
+#critical-infrastructure-mug .mug-carousel{min-width:0;background:#080808;padding:8px}
+#critical-infrastructure-mug .mug-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--gold) #171717;border-radius:8px}
+#critical-infrastructure-mug .mug-track .mug-view{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box}
+#critical-infrastructure-mug .mug-track .mug-view img{aspect-ratio:3/2;object-fit:contain;background:#000}
+#critical-infrastructure-mug .mug-track .mug-view figcaption{min-height:2.5rem;display:grid;place-items:center}
+#critical-infrastructure-mug .mug-carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:8px 0 0}
+#critical-infrastructure-mug .mug-carousel-controls[hidden]{display:none}
+#critical-infrastructure-mug .mug-arrow{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--gold);border-radius:6px;background:#141414;color:var(--gold);font:700 1.35rem system-ui,sans-serif;cursor:pointer}
+#critical-infrastructure-mug .mug-arrow:disabled{opacity:.35;cursor:default}
+#critical-infrastructure-mug .mug-arrow:focus-visible,#critical-infrastructure-mug .mug-track:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#critical-infrastructure-mug .mug-slide-count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#critical-infrastructure-mug .mug-size-note{font-size:.8rem;color:var(--muted)}
+@media(max-width:620px){#critical-infrastructure-mug .mug-size-grid{grid-template-columns:minmax(0,1fr)}}
