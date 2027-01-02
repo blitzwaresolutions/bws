@@ -57,3 +57,14 @@ function initMugSizeSelector(card) {
   controls.hidden = false;
 }
 document.querySelectorAll("[data-mug-product]").forEach(initMugSizeSelector);
+
+// Never substitute another size or a generated image for an unavailable production render.
+document.querySelectorAll("img[data-mug-remote]").forEach(img => {
+  const markUnavailable = () => {
+    img.hidden = true;
+    const message = img.parentElement.querySelector(".mug-photo-error");
+    if (message) message.hidden = false;
+  };
+  img.addEventListener("error", markUnavailable, {once:true});
+  if (img.complete && img.naturalWidth === 0) markUnavailable();
+});
