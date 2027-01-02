@@ -468,9 +468,9 @@
       "blueprintHint": 479,
       "estimateCents": null,
       "estimateBasis": null,
-      "requirements": "Black ceramic gold security shield Critical Infrastructure artwork; 11 oz and 15 oz verified. Introductory preview prices only; confirm full landed costs and launch acceptance.",
+      "requirements": "Black ceramic gold security shield Critical Infrastructure artwork; 11 oz and 15 oz verified. Independent checkout deferred; confirm full landed costs and launch acceptance before restoring a target price.",
       "reference": "https://developers.printify.com/",
-      "targetPriceCents": 2399,
+      "targetPriceCents": null,
       "approved": false
     },
     {
