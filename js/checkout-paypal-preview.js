@@ -46,11 +46,10 @@
    $("summary-total").textContent=valid?money(subtotal):"Not available";
    $("summary-status").textContent=valid?"Test estimate before sales tax. No payment will be processed.":!withinLimit?"Maximum five items per order. Reduce quantity before checkout.":"Pricing is not verified for this selection.";
 
-   const tester=$("sandbox-tester"),link=$("sandbox-link");
-   if(tester&&link){const mug=valid&&lines.every(l=>l.id==="cyberwatch-mug"&&["11 oz","15 oz"].includes(l.size));tester.hidden=!mug;if(mug){const counts=lines.reduce((a,l)=>{a[l.size]+=l.qty;return a;},{"11 oz":0,"15 oz":0});link.href="https://merch-sandbox-test.blitzwaresolutions-dff.workers.dev/?small="+counts["11 oz"]+"&large="+counts["15 oz"];}}
    return valid;
  }
  if(cartMode){$("cart-order").hidden=false;$("single-order").hidden=true;renderCart();window.addEventListener("storage",()=>{renderCart();updatePreviewPrice();result.textContent="Cart updated. Payment preview only.";});window.addEventListener("pageshow",()=>{renderCart();updatePreviewPrice();});}
+ if (params.get("product") === "cyberwatch-mug") { result.textContent="Critical Infrastructure mug ordering is not open. Purchases will be processed by Fourthwall when ordering launches."; return; }
  if (params.has("product") && ![...products.options].some(o => o.value === params.get("product"))) { result.textContent="This product is not currently listed. Return to Apparel to select an available preview."; return; }
  if ([...products.options].some(o => o.value === params.get("product"))) products.value = params.get("product");
  updateSizes();
