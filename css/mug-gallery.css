@@ -16,3 +16,25 @@
 #critical-infrastructure-mug .mug-slide-count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
 #critical-infrastructure-mug .mug-size-note{font-size:.8rem;color:var(--muted)}
 @media(max-width:620px){#critical-infrastructure-mug .mug-size-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* One product card per edition; native radio controls switch size panels. */
+#critical-infrastructure-mug .mug-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem;align-items:start}
+#critical-infrastructure-mug .mug-product{min-width:0}
+#critical-infrastructure-mug .mug-product .copy{padding:1.1rem}
+#critical-infrastructure-mug .mug-product h3{font-size:1.25rem;margin:0 0 .4rem}
+#critical-infrastructure-mug .mug-size-controls{border:0;margin:.9rem 0 .2rem;padding:0;min-width:0}
+#critical-infrastructure-mug .mug-size-controls legend{font-size:.85rem;color:var(--muted);margin-bottom:.45rem}
+#critical-infrastructure-mug .mug-size-options{display:flex;gap:.55rem;flex-wrap:wrap}
+#critical-infrastructure-mug .mug-size-option{position:relative;display:flex;flex:1;min-width:90px;align-items:center;justify-content:center}
+#critical-infrastructure-mug .mug-size-option input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#critical-infrastructure-mug .mug-size-option span{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;border:1px solid var(--line);border-radius:6px;color:#f7f5ef;font-weight:750}
+#critical-infrastructure-mug .mug-size-option input:checked+span{border-color:var(--gold);background:var(--gold);color:#111}
+#critical-infrastructure-mug .mug-size-option input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+#critical-infrastructure-mug [data-mug-size-panel][hidden],#critical-infrastructure-mug [data-mug-size-controls][hidden]{display:none!important}
+#critical-infrastructure-mug .mug-selected-price{margin:0;padding:.8rem 1.1rem;border-top:1px solid var(--line)}
+#critical-infrastructure-mug .mug-selected-price .target-price{font-size:1.2rem;margin:0}
+#critical-infrastructure-mug .mug-selected-price p:last-child{font-size:.85rem;margin:.2rem 0 0}
+#critical-infrastructure-mug .mug-product .mug-product-status{padding:0 1.1rem 1rem}
+#critical-infrastructure-mug .mug-product .mug-product-status .status{margin:0}
+#critical-infrastructure-mug .mug-product [data-mug-size-panel] .concept-plate{aspect-ratio:3/2}
+@media(max-width:620px){#critical-infrastructure-mug .mug-product-grid{grid-template-columns:minmax(0,1fr)}}
