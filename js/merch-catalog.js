@@ -641,13 +641,12 @@ window.BWS_MERCH_CATALOG = Object.freeze({
       "15 oz"
     ],
     "source": null,
-    "color": "Black / Gold — checkout simulation",
+    "color": "Black / Gold — independent checkout deferred",
     "supplierConfirmed": false,
     "provisional": true,
-    "targetPriceCents": 2399,
-    "testPriceBySize": {"11 oz": 2399, "15 oz": 2999},
+    "targetPriceCents": null,
     "category": "cyberwatch",
     "concept": true,
-    "visible": true
+    "visible": false
   }
 });
