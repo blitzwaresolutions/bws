@@ -33,10 +33,27 @@ function initMugGallery(gallery) {
     }
   });
   if (typeof ResizeObserver !== "undefined") {
-    const observer = new ResizeObserver(() => go(index));
+    const observer = new ResizeObserver(() => { if (track.clientWidth) go(index); });
     observer.observe(track);
   }
   render();
   controls.hidden = slides.length < 2;
 }
 document.querySelectorAll("[data-mug-gallery]").forEach(initMugGallery);
+
+function initMugSizeSelector(card) {
+  const controls = card.querySelector("[data-mug-size-controls]");
+  const options = Array.from(card.querySelectorAll("[data-mug-size-option]"));
+  const panels = Array.from(card.querySelectorAll("[data-mug-size-panel]"));
+  if (!controls || options.length !== 2 || panels.length !== 2 ||
+      !options.every(option => panels.filter(panel => panel.dataset.mugSizePanel === option.value).length === 1)) return;
+  function show(value) {
+    if (!options.some(option => option.value === value)) return;
+    panels.forEach(panel => { panel.hidden = panel.dataset.mugSizePanel !== value; });
+    options.forEach(option => { option.checked = option.value === value; });
+  }
+  options.forEach(option => option.addEventListener("change", () => { if (option.checked) show(option.value); }));
+  show(options.find(option => option.checked)?.value || options[0].value);
+  controls.hidden = false;
+}
+document.querySelectorAll("[data-mug-product]").forEach(initMugSizeSelector);
